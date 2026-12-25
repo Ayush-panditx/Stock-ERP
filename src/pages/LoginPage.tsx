@@ -31,7 +31,7 @@ function LoginVideo() {
   }, []);
 
   return (
-    <aside className="absolute inset-0 overflow-hidden bg-[#19392f] text-white md:bg-[radial-gradient(ellipse_at_75%_20%,#365c4b,transparent_65%)]">
+    <aside className="absolute inset-0 overflow-hidden bg-[var(--login-green)] text-white md:bg-[radial-gradient(ellipse_at_75%_20%,#365c4b,transparent_65%)]">
       <video ref={video} src={loginVideo} muted loop playsInline preload="auto" aria-hidden="true"
         className="absolute inset-0 size-full object-fill md:w-[52%] md:object-cover md:mask-r-from-75% md:mask-r-to-100% blur-[1px]" />
       <div className="relative hidden h-full flex-col justify-center gap-6 px-8 md:flex md:w-[42%]">
@@ -134,8 +134,8 @@ export function LoginPage() {
   if (entered) return <App onLogout={logout} />;
 
   return (
-    <main className="grid min-h-dvh place-items-center bg-[#19392f] text-[#19392f] md:bg-[#dae4dc] md:p-8">
-      <div className="relative grid min-h-dvh w-full max-w-[900px] items-center overflow-hidden bg-[#19392f] px-4 py-[16dvh] md:min-h-[610px] md:grid-cols-[42%_58%] md:rounded-[28px] md:p-0 md:shadow-[0_24px_80px_-30px_#17392d60]">
+    <main className="grid min-h-dvh place-items-center bg-[var(--login-green)] text-[#19392f] md:bg-[#dae4dc] md:p-8">
+      <div className="relative grid min-h-dvh w-full max-w-[900px] items-center overflow-hidden bg-[var(--login-green)] px-4 py-[16dvh] md:min-h-[610px] md:grid-cols-[42%_58%] md:rounded-[28px] md:p-0 md:shadow-[0_24px_80px_-30px_#17392d60]">
         <LoginVideo />
         <form key={step} className="relative -translate-y-4 mx-auto flex w-full min-w-0 max-w-[440px] flex-col justify-center rounded-3xl border border-white/20 bg-transparent text-white backdrop-blur-[4px] px-6 py-6 md:col-start-2 md:my-8 md:w-[calc(100%-3rem)] md:px-8 md:py-9 lg:px-10" onChange={() => setError('')} onSubmit={submit}>
           <div className="mb-4 flex items-center gap-3 text-xl font-bold md:hidden">

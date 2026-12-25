@@ -429,7 +429,7 @@ export function ItemEntryModal({
             <button
               type="submit"
               disabled={!draft.productName.trim()}
-              className="rounded-xl bg-blue-600 py-2.5 text-sm font-bold text-white disabled:opacity-40"
+              className="rounded-xl erp-primary-action py-2.5 text-sm font-bold text-white disabled:opacity-40"
             >
               Add Item
             </button>
@@ -438,7 +438,7 @@ export function ItemEntryModal({
           <button
             type="submit"
             disabled={!draft.productName.trim()}
-            className="w-full rounded-xl bg-blue-600 py-2.5 text-sm font-bold text-white disabled:opacity-40"
+            className="w-full rounded-xl erp-primary-action py-2.5 text-sm font-bold text-white disabled:opacity-40"
           >
             Done
           </button>

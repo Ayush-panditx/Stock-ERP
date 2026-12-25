@@ -164,11 +164,7 @@ export function CustomersPage({
         <button
           type="button"
           onClick={openNew}
-          style={{
-            backgroundColor: 'var(--erp-btn-primary)',
-            color: 'var(--erp-btn-text)',
-          }}
-          className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-[10px] px-4 text-[14px] font-semibold transition-opacity hover:opacity-90"
+          className="erp-primary-action inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-[10px] px-4 text-[14px] font-semibold transition-opacity hover:opacity-90"
         >
           <Plus className="size-4" strokeWidth={1.75} />
           Add Customer
@@ -255,7 +251,7 @@ export function CustomersPage({
             <button
               type="button"
               onClick={openNew}
-              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+              className="inline-flex items-center gap-2 rounded-xl erp-primary-action px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
             >
               <Plus className="size-4" />
               Add Customer
@@ -321,11 +317,7 @@ export function CustomersPage({
                     <button
                       type="button"
                       onClick={() => onOpenReceivePayment(c)}
-                      style={{
-                        backgroundColor: 'var(--erp-btn-primary)',
-                        color: 'var(--erp-btn-text)',
-                      }}
-                      className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-[10px] px-3 text-[13px] font-medium transition-opacity hover:opacity-90"
+                      className="erp-primary-action inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-[10px] px-3 text-[13px] font-medium transition-opacity hover:opacity-90"
                     >
                       <Wallet className="size-4" strokeWidth={1.75} />
                       Record Payment
@@ -645,11 +637,7 @@ export function CustomersPage({
             <button
               type="submit"
               disabled={saving}
-              style={{
-                backgroundColor: 'var(--erp-btn-primary)',
-                color: 'var(--erp-btn-text)',
-              }}
-              className="min-h-[44px] rounded-[10px] px-5 text-[14px] font-semibold transition-opacity hover:opacity-90 disabled:opacity-50"
+              className="erp-primary-action min-h-[44px] rounded-[10px] px-5 text-[14px] font-semibold transition-opacity hover:opacity-90 disabled:opacity-50"
             >
               {saving ? 'Saving...' : editingId ? 'Save Customer' : 'Add Customer'}
             </button>
@@ -755,11 +743,7 @@ export function CustomersPage({
                       setLedgerCustomer(null);
                       onOpenReceivePayment(c);
                     }}
-                    style={{
-                      backgroundColor: 'var(--erp-btn-primary)',
-                      color: 'var(--erp-btn-text)',
-                    }}
-                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[10px] px-4 text-[14px] font-semibold transition-opacity hover:opacity-90"
+                    className="erp-primary-action inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[10px] px-4 text-[14px] font-semibold transition-opacity hover:opacity-90"
                   >
                     <Wallet className="size-4 shrink-0" strokeWidth={1.75} />
                     <span>Record Payment</span>
@@ -772,21 +756,8 @@ export function CustomersPage({
                     setLedgerCustomer(null);
                     onNewInvoiceForCustomer(c);
                   }}
-                  style={
-                    hasDue
-                      ? {
-                          backgroundColor: 'var(--erp-surface)',
-                          borderColor: 'var(--erp-border)',
-                          color: 'var(--erp-text-primary)',
-                        }
-                      : {
-                          backgroundColor: 'var(--erp-btn-primary)',
-                          borderColor: 'var(--erp-btn-primary)',
-                          color: 'var(--erp-btn-text)',
-                        }
-                  }
-                  className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[10px] border px-4 text-[14px] font-semibold transition-colors ${
-                    hasDue ? 'hover:bg-[var(--erp-surface-secondary)]' : 'hover:opacity-90 min-[340px]:col-span-2'
+                  className={`erp-primary-action inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[10px] px-4 text-[14px] font-semibold transition-opacity hover:opacity-90 ${
+                    hasDue ? '' : 'min-[340px]:col-span-2'
                   }`}
                 >
                   <FilePlus2 className="size-4 shrink-0" strokeWidth={1.75} />

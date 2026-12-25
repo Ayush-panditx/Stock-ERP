@@ -264,11 +264,7 @@ export function DashboardPage({
           <button
             type="button"
             onClick={onNewInvoice}
-            style={{
-              backgroundColor: 'var(--erp-btn-primary)',
-              color: 'var(--erp-btn-text)',
-            }}
-            className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-[10px] px-3 text-[13px] font-semibold transition-opacity duration-150 hover:opacity-90 active:scale-[0.99] sm:text-[14px]"
+            className="erp-primary-action inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-[10px] px-3 text-[13px] font-semibold transition-opacity duration-150 hover:opacity-90 active:scale-[0.99] sm:text-[14px]"
           >
             <span>New Sale</span>
             <ChevronRight className="size-[18px] shrink-0" strokeWidth={1.75} />

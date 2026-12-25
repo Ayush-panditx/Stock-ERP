@@ -304,11 +304,7 @@ export function PaymentModal({
           <button
             type="submit"
             disabled={submitting || parsedAmount <= 0 || exceeds}
-            style={{
-              backgroundColor: 'var(--erp-btn-primary)',
-              color: 'var(--erp-btn-text)',
-            }}
-            className="min-h-[44px] rounded-[10px] px-5 text-[14px] font-semibold transition-opacity hover:opacity-90 disabled:opacity-50"
+            className="erp-primary-action min-h-[44px] rounded-[10px] px-5 text-[14px] font-semibold transition-opacity hover:opacity-90 disabled:opacity-50"
           >
             {submitting ? 'Saving...' : 'Save Payment'}
           </button>

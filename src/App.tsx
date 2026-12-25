@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import {
   Activity,
   ArrowLeft,
@@ -120,13 +120,11 @@ export function App({ onLogout }: { onLogout: () => void }) {
   }, []);
   const [uiTheme, setUiTheme] = useState<AppUiThemeId>(() => {
     try {
-      const saved = localStorage.getItem('ledgerflow_ui_theme') as AppUiThemeId | null;
-      if (saved) return getAppUiTheme(saved).id;
-      return localStorage.getItem('ledgerflow_theme') === 'dark'
-        ? 'midnight_oled'
-        : 'ocean_blue';
+      return localStorage.getItem('stock.workspaceTheme') === 'ocean_blue'
+        ? 'ocean_blue'
+        : 'midnight_oled';
     } catch {
-      return 'ocean_blue';
+      return 'midnight_oled';
     }
   });
   const [lastLightTheme, setLastLightTheme] = useState<AppUiThemeId>('ocean_blue');
@@ -135,18 +133,21 @@ export function App({ onLogout }: { onLogout: () => void }) {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const cfg = getAppUiTheme(uiTheme);
     document.documentElement.setAttribute('data-ui-theme', cfg.id);
     document.documentElement.classList.toggle('dark', cfg.isDark);
     if (cfg.isDark) setLastDarkTheme(cfg.id);
     else setLastLightTheme(cfg.id);
     try {
-      localStorage.setItem('ledgerflow_ui_theme', cfg.id);
-      localStorage.setItem('ledgerflow_theme', cfg.isDark ? 'dark' : 'light');
+      localStorage.setItem('stock.workspaceTheme', cfg.id);
     } catch {
-      // ignore storage errors
+      // The theme still works when storage is unavailable.
     }
+    return () => {
+      document.documentElement.classList.remove('dark');
+      document.documentElement.removeAttribute('data-ui-theme');
+    };
   }, [uiTheme]);
 
   const toggleDarkMode = () => {
@@ -575,11 +576,7 @@ export function App({ onLogout }: { onLogout: () => void }) {
             <button
               type="button"
               onClick={() => openNewInvoiceBuilder()}
-              style={{
-                backgroundColor: 'var(--erp-btn-primary)',
-                color: 'var(--erp-btn-text)',
-              }}
-              className="mt-3 flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-[10px] px-3 text-[13px] font-medium transition-opacity hover:opacity-90"
+              className="erp-primary-action mt-3 flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-[10px] px-3 text-[13px] font-medium transition-opacity hover:opacity-90"
             >
               <FilePlus2 className="size-4" strokeWidth={1.75} />
               New Sale
@@ -900,7 +897,11 @@ export function App({ onLogout }: { onLogout: () => void }) {
                 )}
 
                 {activeTab === 'settings' && (
-                  <SettingsPage onLogout={onLogout} />
+                  <SettingsPage
+                    darkMode={darkMode}
+                    onToggleTheme={toggleDarkMode}
+                    onLogout={onLogout}
+                  />
                 )}
               </div>
             )}

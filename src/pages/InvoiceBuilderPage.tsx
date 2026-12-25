@@ -710,7 +710,7 @@ export function InvoiceBuilderPage({
             type="button"
             disabled={saving}
             onClick={() => submitInvoice({})}
-            className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-blue-700 disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-xl erp-primary-action px-5 py-2 text-sm font-semibold text-white shadow-xs transition-colors hover:opacity-90 disabled:opacity-50"
           >
             <Save className="size-4" />
             {saving ? 'Saving...' : editingInvoice ? 'Update Invoice' : 'Save Invoice'}
@@ -985,7 +985,7 @@ export function InvoiceBuilderPage({
             <button
               type="button"
               onClick={() => setAddItemModalOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-bold text-white shadow-xs hover:bg-blue-700"
+              className="inline-flex items-center gap-1.5 rounded-xl erp-primary-action px-3.5 py-2 text-xs font-bold text-white shadow-xs hover:opacity-90"
             >
               <Plus className="size-3.5" />
               Add Item
@@ -1533,7 +1533,7 @@ export function InvoiceBuilderPage({
                 type="button"
                 disabled={saving}
                 onClick={() => submitInvoice({})}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-bold text-white shadow-xs transition-colors hover:bg-blue-700 disabled:opacity-50"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl erp-primary-action px-4 py-3 text-sm font-bold text-white shadow-xs transition-colors hover:opacity-90 disabled:opacity-50"
               >
                 <Save className="size-4" />
                 {saving
@@ -1653,7 +1653,7 @@ export function InvoiceBuilderPage({
             <button
               type="submit"
               disabled={qcSaving}
-              className="rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700"
+              className="rounded-xl erp-primary-action px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
             >
               {qcSaving ? 'Adding...' : 'Save & Select'}
             </button>

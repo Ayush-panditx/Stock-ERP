@@ -12,22 +12,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script>
-      try {
-        var uiTheme = localStorage.getItem('ledgerflow_ui_theme') || '';
-        if (!uiTheme && localStorage.getItem('ledgerflow_theme') === 'dark') {
-          uiTheme = 'midnight_oled';
-        }
-        if (uiTheme) {
-          document.documentElement.setAttribute('data-ui-theme', uiTheme);
-        }
-        if (uiTheme === 'midnight_oled' || uiTheme === 'royal_violet' || (!uiTheme && localStorage.getItem('ledgerflow_theme') === 'dark')) {
-          document.documentElement.classList.add('dark');
-        }
-      } catch {}
-    </script>
   </head>
-  <body class="bg-[#BFC9C3] text-[#26352E] antialiased selection:bg-[#344D40]/20 selection:text-[#26352E]">
+  <body class="bg-[#BFC9C3] text-[#26352E] antialiased selection:bg-[var(--erp-btn-primary)] selection:text-[var(--erp-btn-text)]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -241,11 +241,7 @@ export function OperationsPage({
                     <button
                       type="button"
                       onClick={() => onRecordPayment(inv)}
-                      style={{
-                        backgroundColor: 'var(--erp-btn-primary)',
-                        color: 'var(--erp-btn-text)',
-                      }}
-                      className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-[10px] px-3.5 text-[13px] font-medium whitespace-nowrap transition-opacity hover:opacity-90"
+                      className="erp-primary-action inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-[10px] px-3.5 text-[13px] font-medium whitespace-nowrap transition-opacity hover:opacity-90"
                     >
                       Record Payment
                     </button>

@@ -24,13 +24,13 @@ export const APP_UI_THEMES: AppUiThemeConfig[] = [
   },
   {
     id: 'midnight_oled',
-    name: 'Graphite & Sage Dark',
-    description: 'Muted deep-graphite forest surfaces with soft sage accents and calm contrast.',
+    name: 'Forest Green',
+    description: 'Deep green surfaces with white text and pale green actions.',
     isDark: true,
-    canvasHex: '#19231e',
-    cardHex: '#293831',
-    accentHex: '#a6c1af',
-    softHex: '#35463c',
+    canvasHex: '#19392f',
+    cardHex: '#19392f',
+    accentHex: '#dcf2bd',
+    softHex: '#153028',
   },
 ];
 

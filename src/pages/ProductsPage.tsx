@@ -338,7 +338,7 @@ export function ProductsPage({
         <button
           type="button"
           onClick={openNew}
-          className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-blue-700"
+          className="inline-flex items-center gap-2 rounded-xl erp-primary-action px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:opacity-90"
         >
           <Plus className="size-4" />
           Add Product
@@ -397,7 +397,7 @@ export function ProductsPage({
             <button
               type="button"
               onClick={openNew}
-              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+              className="inline-flex items-center gap-2 rounded-xl erp-primary-action px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
             >
               <Plus className="size-4" />
               Add First Product
@@ -982,7 +982,7 @@ export function ProductsPage({
             <button
               type="submit"
               disabled={saving}
-              className="rounded-xl bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+              className="rounded-xl erp-primary-action px-5 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50"
             >
               {saving ? 'Saving...' : editingId ? 'Save Changes' : 'Add Product'}
             </button>
@@ -1109,7 +1109,7 @@ export function ProductsPage({
               <button
                 type="submit"
                 disabled={stockSaving}
-                className="rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+                className="rounded-xl erp-primary-action px-4 py-2 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-50"
               >
                 {stockSaving ? 'Saving...' : 'Save Stock'}
               </button>

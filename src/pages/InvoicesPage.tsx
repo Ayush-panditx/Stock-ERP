@@ -105,11 +105,7 @@ export function InvoicesPage({
         <button
           type="button"
           onClick={onNewInvoice}
-          style={{
-            backgroundColor: 'var(--erp-btn-primary)',
-            color: 'var(--erp-btn-text)',
-          }}
-          className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-[10px] px-4 text-[14px] font-semibold transition-opacity hover:opacity-90"
+          className="erp-primary-action inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-[10px] px-4 text-[14px] font-semibold transition-opacity hover:opacity-90"
         >
           <FilePlus2 className="size-4" strokeWidth={1.75} />
           New Sale
@@ -143,7 +139,7 @@ export function InvoicesPage({
             <button
               type="button"
               onClick={onNewInvoice}
-              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+              className="inline-flex items-center gap-2 rounded-xl erp-primary-action px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
             >
               <FilePlus2 className="size-4" />
               Create Invoice
@@ -247,11 +243,7 @@ export function InvoicesPage({
                       <button
                         type="button"
                         onClick={() => onRecordPayment(inv)}
-                        style={{
-                          backgroundColor: 'var(--erp-btn-primary)',
-                          color: 'var(--erp-btn-text)',
-                        }}
-                        className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-[10px] px-3 text-[13px] font-medium transition-opacity hover:opacity-90"
+                        className="erp-primary-action inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-[10px] px-3 text-[13px] font-medium transition-opacity hover:opacity-90"
                       >
                         <PlusCircle className="size-4" strokeWidth={1.75} />
                         Record Payment

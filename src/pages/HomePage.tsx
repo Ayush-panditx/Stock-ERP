@@ -94,12 +94,7 @@ export function HomePage({
       <button
         type="button"
         onClick={onNewSale}
-        style={{
-          background: 'var(--erp-hero-bg)',
-          color: 'var(--erp-hero-text)',
-          borderColor: 'rgba(36, 55, 45, 0.35)',
-        }}
-        className="group flex min-h-[78px] w-full items-center justify-between gap-3 rounded-2xl border p-4 text-left transition-all duration-150 hover:opacity-95 active:scale-[0.99]"
+        className="erp-primary-action group flex min-h-[78px] w-full items-center justify-between gap-3 rounded-2xl border p-4 text-left transition-all duration-150 hover:opacity-95 active:scale-[0.99]"
       >
         <div className="flex min-w-0 items-center gap-3.5">
           <div className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-white/10 text-white">

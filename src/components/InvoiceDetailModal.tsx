@@ -101,11 +101,7 @@ export function InvoiceDetailModal({
                 <button
                   type="button"
                   onClick={() => onRecordPayment(invoice)}
-                  style={{
-                    backgroundColor: 'var(--erp-btn-primary)',
-                    color: 'var(--erp-btn-text)',
-                  }}
-                  className="inline-flex min-h-[42px] items-center gap-2 rounded-[10px] px-4 text-[13px] font-semibold transition-opacity hover:opacity-90"
+                  className="erp-primary-action inline-flex min-h-[42px] items-center gap-2 rounded-[10px] px-4 text-[13px] font-semibold transition-opacity hover:opacity-90"
                 >
                   <PlusCircle className="size-4" strokeWidth={1.75} />
                   Record Payment ({formatCurrency(invoice.balanceDue, sym)} due)
@@ -155,11 +151,7 @@ export function InvoiceDetailModal({
               <button
                 type="button"
                 onClick={handlePrint}
-                style={{
-                  backgroundColor: 'var(--erp-btn-primary)',
-                  color: 'var(--erp-btn-text)',
-                }}
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-[10px] px-4 text-[13px] font-semibold transition-opacity hover:opacity-90"
+                className="erp-primary-action inline-flex min-h-[42px] items-center gap-2 rounded-[10px] px-4 text-[13px] font-semibold transition-opacity hover:opacity-90"
               >
                 <Printer className="size-4" strokeWidth={1.75} />
                 Print PDF

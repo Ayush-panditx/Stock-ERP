@@ -10,6 +10,7 @@
 
 /* Graphite & Sage — Exclusive UI Theme Tokens (Light Mode) */
 :root {
+  --login-green: #19392f;
   /* 4px-grid Spacing Scale */
   --space-1: 4px;
   --space-2: 8px;
@@ -56,7 +57,7 @@
   --erp-warning: #7a5214;
   --erp-warning-soft: rgba(122, 82, 20, 0.11);
   --erp-warning-border: rgba(122, 82, 20, 0.28);
-  --erp-hero-bg: linear-gradient(135deg, #24372d 0%, #587562 100%);
+  --erp-hero-bg: var(--login-green);
   --erp-hero-text: #eef3ef;
   --erp-hero-muted: rgba(238, 243, 239, 0.78);
   --erp-shadow-xs: 0 1px 2px rgba(25, 35, 30, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.28);
@@ -170,6 +171,12 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
+}
+
+.erp-primary-action {
+  background: var(--login-green);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.32);
 }
 
 .erp-hero {
@@ -366,37 +373,36 @@
   }
 }
 
-/* Dark Mode — Graphite & Sage Dark Tokens */
+/* Dark Mode — Forest Green Tokens */
 @media screen {
   html.dark {
     color-scheme: dark;
-    --erp-bg: #19231e;
-    --erp-surface: #293831;
-    --erp-surface-secondary: #35463c;
-    --erp-icon-surface: #35463c;
-    --erp-nav-glass: rgba(41, 56, 49, 0.84);
-    --erp-text-primary: #dce7df;
-    --erp-text-secondary: #a4b5aa;
-    --erp-text-tertiary: #7d9084;
-    --erp-accent: #86a893;
-    --erp-btn-primary: #a6c1af;
-    --erp-btn-primary-hover: #b8cfbf;
-    --erp-btn-text: #19231e;
-    --erp-border: #3d4f45;
-    --erp-divider: #314038;
-    --erp-selected-bg: rgba(166, 193, 175, 0.14);
+    --erp-bg: var(--login-green);
+    --erp-surface: var(--login-green);
+    --erp-surface-secondary: #153028;
+    --erp-icon-surface: #153028;
+    --erp-nav-glass: var(--login-green);
+    --erp-text-primary: #ffffff;
+    --erp-text-secondary: #d4e4db;
+    --erp-text-tertiary: #b4cdc0;
+    --erp-accent: #c5e5ad;
+    --erp-btn-primary: #dcf2bd;
+    --erp-btn-primary-hover: #ecf9d9;
+    --erp-btn-text: #163d32;
+    --erp-border: #486c5e;
+    --erp-divider: #395f50;
+    --erp-selected-bg: rgba(220, 242, 189, 0.14);
     --erp-success: #6ec4a3;
     --erp-success-soft: rgba(110, 196, 163, 0.14);
     --erp-success-border: rgba(110, 196, 163, 0.3);
-    --erp-overdue: #e0828b;
+    --erp-overdue: #ffa9ad;
     --erp-overdue-soft: rgba(224, 130, 139, 0.14);
     --erp-overdue-border: rgba(224, 130, 139, 0.3);
-    --erp-warning: #d8ae68;
+    --erp-warning: #ffcf86;
     --erp-warning-soft: rgba(216, 174, 104, 0.14);
     --erp-warning-border: rgba(216, 174, 104, 0.3);
-    --erp-hero-bg: linear-gradient(135deg, #24372d 0%, #587562 100%);
-    --erp-hero-text: #eef3ef;
-    --erp-hero-muted: rgba(238, 243, 239, 0.78);
+    --erp-hero-text: #ffffff;
+    --erp-hero-muted: rgba(255, 255, 255, 0.9);
     --erp-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.04);
     --erp-shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.28);
     --erp-shadow-modal: 0 18px 40px rgba(0, 0, 0, 0.48);
@@ -443,7 +449,7 @@
   html.dark .bg-slate-200:not(.print-only-container):not(.print-only-container *),
   html.dark .bg-slate-200\/70:not(.print-only-container):not(.print-only-container *),
   html.dark .bg-slate-200\/80:not(.print-only-container):not(.print-only-container *) {
-    background-color: #35463c;
+    background-color: var(--erp-surface-secondary);
   }
 
   html.dark .bg-slate-900:not(.print-only-container):not(.print-only-container *),
@@ -464,7 +470,7 @@
   }
   html.dark .hover\:bg-blue-50:not(.print-only-container):not(.print-only-container *):hover,
   html.dark .hover\:bg-blue-100:not(.print-only-container):not(.print-only-container *):hover {
-    background-color: rgba(166, 193, 175, 0.22);
+    background-color: rgba(220, 242, 189, 0.22);
   }
   html.dark .border-blue-500:not(.print-only-container):not(.print-only-container *),
   html.dark .border-blue-600:not(.print-only-container):not(.print-only-container *),
@@ -472,7 +478,7 @@
     border-color: var(--erp-accent);
   }
   html.dark .focus\:ring-blue-500\/20:not(.print-only-container):not(.print-only-container *):focus {
-    --tw-ring-color: rgba(166, 193, 175, 0.28);
+    --tw-ring-color: rgba(220, 242, 189, 0.28);
   }
   html.dark input[type="checkbox"]:not(.print-only-container *),
   html.dark input[type="radio"]:not(.print-only-container *) {
@@ -514,15 +520,15 @@
   }
 
   html.dark .border-slate-300:not(.print-only-container):not(.print-only-container *) {
-    border-color: #465a4e;
+    border-color: #628476;
   }
 
   html.dark .border-slate-900:not(.print-only-container):not(.print-only-container *),
   html.dark .border-blue-100:not(.print-only-container):not(.print-only-container *),
   html.dark .border-blue-200:not(.print-only-container):not(.print-only-container *),
   html.dark .ring-blue-200:not(.print-only-container):not(.print-only-container *) {
-    border-color: rgba(166, 193, 175, 0.35);
-    --tw-ring-color: rgba(166, 193, 175, 0.35);
+    border-color: rgba(220, 242, 189, 0.35);
+    --tw-ring-color: rgba(220, 242, 189, 0.35);
   }
 
   html.dark .border-emerald-200:not(.print-only-container):not(.print-only-container *),
@@ -554,7 +560,7 @@
   }
 
   html.dark .text-slate-700:not(.print-only-container):not(.print-only-container *) {
-    color: #c4d2c9;
+    color: var(--erp-text-secondary);
   }
 
   html.dark .text-slate-600:not(.print-only-container):not(.print-only-container *),
@@ -598,7 +604,7 @@
   html.dark .hover\:bg-slate-50\/80:not(.print-only-container):not(.print-only-container *):hover,
   html.dark .hover\:bg-slate-100:not(.print-only-container):not(.print-only-container *):hover,
   html.dark .hover\:bg-slate-100\/90:not(.print-only-container):not(.print-only-container *):hover {
-    background-color: #35463c;
+    background-color: var(--erp-surface-secondary);
   }
 
   html.dark .hover\:bg-slate-800:not(.print-only-container):not(.print-only-container *):hover,
@@ -607,7 +613,7 @@
   }
 
   html.dark .hover\:text-slate-900:not(.print-only-container):not(.print-only-container *):hover {
-    color: #eef3ef;
+    color: #ffffff;
   }
 
   /* Keep Printable Emerald & Mint Tax Invoice sheet crisp white paper */
@@ -617,7 +623,7 @@
   }
 
   html.dark ::placeholder {
-    color: #7d9084;
+    color: var(--erp-text-tertiary);
   }
 }
 

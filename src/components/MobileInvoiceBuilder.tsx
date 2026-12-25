@@ -757,7 +757,7 @@ export function MobileInvoiceBuilder({
             type="button"
             disabled={saving}
             onClick={() => void onSubmit({})}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-blue-600 py-3 text-sm font-bold text-white shadow-xs active:bg-blue-700 disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl erp-primary-action py-3 text-sm font-bold text-white shadow-xs active:opacity-90 disabled:opacity-50"
           >
             <Check className="size-4" />
             {saving ? 'Saving...' : editingInvoice ? 'Update' : 'Save'}
@@ -791,7 +791,7 @@ export function MobileInvoiceBuilder({
                 setCustomerSheetOpen(false);
                 onOpenQuickCustomer();
               }}
-              className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-blue-600 px-3 py-2 text-xs font-bold text-white"
+              className="inline-flex shrink-0 items-center gap-1 rounded-xl erp-primary-action px-3 py-2 text-xs font-bold text-white"
             >
               <UserPlus className="size-3.5" />
               New
