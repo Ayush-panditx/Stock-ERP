@@ -15,12 +15,14 @@ import { localStore, type BackupPayload } from './localStore';
 async function request<T>(url: string, options?: RequestInit): Promise<T> {
   const res = await fetch(url, {
     headers: {
+      Authorization: 'Bearer ' + sessionStorage.getItem('stock.session'),
       'Content-Type': 'application/json',
       ...(options?.headers ?? {}),
     },
     ...options,
   });
 
+  if (res.status === 401) window.dispatchEvent(new Event('stock-expired'));
   if (!res.ok) {
     let message = `Request failed (${res.status})`;
     try {

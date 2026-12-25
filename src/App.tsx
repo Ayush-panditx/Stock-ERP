@@ -13,7 +13,6 @@ import {
   Users,
 } from 'lucide-react';
 import { api } from './lib/api';
-import type { BackupPayload } from './lib/localStore';
 import { downloadInvoicePdf, shareInvoicePdf } from './lib/nativeBridge';
 import { DARK_APP_THEMES, getAppUiTheme } from './shared/appThemes';
 import { formatCurrency } from './shared/calculations';
@@ -108,7 +107,7 @@ const EMPTY_SUMMARY: DashboardSummary = {
   recentPayments: [],
 };
 
-export function App() {
+export function App({ onLogout }: { onLogout: () => void }) {
   const [activeTab, setActiveTab] = useState<TabId>(() => readTabFromHash());
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -405,30 +404,6 @@ export function App() {
     await refreshAll(detailInvoice?.id);
   };
 
-  const handleSaveSettings = async (patch: Partial<BusinessSettings>) => {
-    await api.updateSettings(patch);
-    pushToast('success', 'Business settings saved');
-    await refreshAll();
-  };
-
-  const handleResetDemo = async () => {
-    await api.resetDemoData();
-    pushToast('info', 'Workspace reset to sample demo data');
-    await refreshAll();
-  };
-
-  const handleClearAll = async () => {
-    await api.clearAllData();
-    pushToast('info', 'All products, customers, and invoices cleared');
-    await refreshAll();
-  };
-
-  const handleImportBackup = async (backup: BackupPayload) => {
-    await api.importBackup(backup);
-    pushToast('success', 'Backup restored successfully');
-    await refreshAll();
-  };
-
   const navItems: { id: TabId; label: string; icon: React.ReactNode; badge?: number }[] = [
     { id: 'home', label: 'Home', icon: <Home className="size-4" /> },
     { id: 'dashboard', label: 'Dashboard', icon: <LayoutDashboard className="size-4" /> },
@@ -651,29 +626,11 @@ export function App() {
                   Stock ERP
                 </span>
               </div>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={toggleDarkMode}
-                  aria-label={darkMode ? 'Switch to light theme' : 'Switch to dark theme'}
-                  style={{
-                    borderColor: 'var(--erp-border)',
-                    color: 'var(--erp-text-primary)',
-                  }}
-                  className="flex size-[44px] items-center justify-center rounded-[10px] border transition-colors hover:bg-[var(--erp-surface-secondary)]"
-                >
-                  {darkMode ? (
-                    <Sun className="size-[18px]" strokeWidth={1.75} />
-                  ) : (
-                    <Moon className="size-[18px]" strokeWidth={1.75} />
-                  )}
-                </button>
-                <HamburgerMenuButton
-                  open={mobileMenuOpen}
-                  onToggle={() => setMobileMenuOpen((v) => !v)}
-                  className="flex size-[44px] items-center justify-center rounded-[10px] border border-[var(--erp-border)] text-[var(--erp-text-primary)] hover:bg-[var(--erp-surface-secondary)]"
-                />
-              </div>
+              <HamburgerMenuButton
+                open={mobileMenuOpen}
+                onToggle={() => setMobileMenuOpen((v) => !v)}
+                className="flex size-[44px] items-center justify-center rounded-[10px] border border-[var(--erp-border)] text-[var(--erp-text-primary)] hover:bg-[var(--erp-surface-secondary)]"
+              />
             </header>
 
             <HamburgerMenuDrawer
@@ -720,7 +677,7 @@ export function App() {
                 ? 'px-0 py-0 md:px-6 md:py-6 md:pb-24 lg:px-8 lg:pb-6'
                 : activeTab === 'home'
                   ? 'erp-main-pad !pb-[max(1.5rem,env(safe-area-inset-bottom))]'
-                  : 'erp-main-pad'
+                  : activeTab === 'settings' ? 'erp-main-pad flex flex-col' : 'erp-main-pad'
             }`}
           >
             {loading ? (
@@ -769,7 +726,7 @@ export function App() {
                 </button>
               </div>
             ) : (
-              <div key={activeTab} className="animate-tab-enter">
+              <div key={activeTab} className={activeTab === 'settings' ? 'animate-tab-enter flex flex-1 flex-col' : 'animate-tab-enter'}>
                 {activeTab === 'home' && (
                   <HomePage
                     settings={settings}
@@ -943,27 +900,7 @@ export function App() {
                 )}
 
                 {activeTab === 'settings' && (
-                  <SettingsPage
-                    settings={settings}
-                    uiTheme={uiTheme}
-                    onSelectUiTheme={(themeId) => {
-                      setUiTheme(themeId);
-                      void api
-                        .updateSettings({ appUiTheme: themeId })
-                        .then(() =>
-                          setSettings((prev) => ({ ...prev, appUiTheme: themeId })),
-                        )
-                        .catch(() => {});
-                      pushToast('success', `App theme: ${getAppUiTheme(themeId).name}`);
-                    }}
-                    products={products}
-                    customers={customers}
-                    invoices={invoices}
-                    onSaveSettings={handleSaveSettings}
-                    onResetDemo={handleResetDemo}
-                    onClearAll={handleClearAll}
-                    onImportBackup={handleImportBackup}
-                  />
+                  <SettingsPage onLogout={onLogout} />
                 )}
               </div>
             )}

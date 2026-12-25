@@ -3,13 +3,15 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { LedgerDatabase } from './db.ts';
 
-export function createApp(ledger: LedgerDatabase, staticDir?: string): express.Express {
+export function createApp(ledger: LedgerDatabase, staticDir?: string, accounts?: express.Router): express.Express {
   const app = express();
   app.use(express.json({ limit: '6mb' }));
 
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true });
   });
+
+  if (accounts) app.use('/api', accounts);
 
   // Dashboard
   app.get('/api/dashboard', (_req, res) => {
