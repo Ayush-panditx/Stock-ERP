@@ -1,10 +1,11 @@
-import { expect, it } from 'vitest';
+import assert from 'node:assert/strict';
+import { it } from 'node:test';
 import express from 'express';
 import { DatabaseSync } from 'node:sqlite';
 import type { AddressInfo } from 'node:net';
 import { accountRouter } from '../server/accounts.ts';
 
-it.each(['email', 'phone'] as const)('resets using %s and revokes existing sessions', async channel => {
+for (const channel of ['email', 'phone'] as const) it(`resets using ${channel} and revokes existing sessions`, async () => {
   const db = new DatabaseSync(':memory:');
   const app = express();
   const deliveries: string[][] = [];
@@ -24,31 +25,33 @@ it.each(['email', 'phone'] as const)('resets using %s and revokes existing sessi
     return response.json();
   };
   try {
-    expect(await post('register', account)).toEqual({});
+    assert.deepEqual(await post('register', account), {});
     const first = await post('login', account);
     const second = await post('login', account);
-    expect((await post('session', {}, first.session)).active).toBe(true);
+    assert.equal((await post('session', {}, first.session)).active, true);
     const email = account.email;
-    expect(await post('lookup', { email })).toEqual({ email: 'st******r@example.org', phone: '*********210' });
-    expect((await post('send', { email, channel, contact: 'wrong' })).error).toBeTruthy();
-    expect(deliveries).toHaveLength(0);
+    assert.deepEqual(await post('lookup', { email }), { email: 'st******r@example.org', phone: '*********210' });
+    assert.ok((await post('send', { email, channel, contact: 'wrong' })).error);
+    assert.equal(deliveries.length, 0);
     const request = { email, channel, contact: account[channel] };
     const { ticket } = await post('send', request);
-    expect(deliveries).toEqual([[channel, account[channel], expect.stringMatching(/^\d{6}$/)]]);
-    expect((await post('send', request)).error).toBeTruthy();
+    assert.equal(deliveries.length, 1);
+    assert.deepEqual(deliveries[0].slice(0, 2), [channel, account[channel]]);
+    assert.match(deliveries[0][2], /^\d{6}$/);
+    assert.ok((await post('send', request)).error);
     const otp = deliveries[0][2];
-    expect((await post('verify', { ticket, otp: otp === '000000' ? '111111' : '000000' })).error).toBeTruthy();
+    assert.ok((await post('verify', { ticket, otp: otp === '000000' ? '111111' : '000000' })).error);
     const password = 'replacement-pass';
-    expect((await post('reset', { ticket, password, confirm: password })).error).toBeTruthy();
+    assert.ok((await post('reset', { ticket, password, confirm: password })).error);
     const verified = await post('verify', { ticket, otp });
-    expect((await post('verify', { ticket, otp })).error).toBeTruthy();
-    expect((await post('reset', { ...verified, password, confirm: 'wrong' })).error).toBeTruthy();
+    assert.ok((await post('verify', { ticket, otp })).error);
+    assert.ok((await post('reset', { ...verified, password, confirm: 'wrong' })).error);
     const reset = { ...verified, password, confirm: password };
-    expect(await post('reset', reset)).toEqual({});
-    expect((await post('reset', reset)).error).toBeTruthy();
-    for (const { session } of [first, second]) expect((await post('session', {}, session)).active).toBe(false);
-    expect((await post('login', account)).error).toBeTruthy();
-    expect((await post('login', { email, password })).session).toBeTruthy();
+    assert.deepEqual(await post('reset', reset), {});
+    assert.ok((await post('reset', reset)).error);
+    for (const { session } of [first, second]) assert.equal((await post('session', {}, session)).active, false);
+    assert.ok((await post('login', account)).error);
+    assert.ok((await post('login', { email, password })).session);
   } finally {
     server.close();
     db.close();

@@ -75,7 +75,7 @@ export function OverflowMenu({
               }}
               style={{
                 color: item.destructive
-                  ? 'var(--erp-overdue)'
+                  ? 'var(--erp-text-secondary)'
                   : 'var(--erp-text-primary)',
               }}
               className="flex min-h-[42px] w-full items-center gap-2.5 px-3.5 text-left text-[13px] font-medium transition-colors hover:bg-[var(--erp-surface-secondary)]"

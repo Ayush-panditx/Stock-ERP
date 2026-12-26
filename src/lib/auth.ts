@@ -2,7 +2,7 @@ import { Capacitor, CapacitorHttp } from '@capacitor/core';
 
 export async function auth(action: string, data: Record<string, unknown> = {}) {
   const native = Capacitor.isNativePlatform();
-  const base = native ? import.meta.env.VITE_AUTH_URL : '';
+  const base = native ? process.env.NEXT_PUBLIC_AUTH_URL : '';
   if (native && !base?.startsWith('https://')) throw new Error('Configure the HTTPS account server for Android.');
   const url = base + '/api/auth/' + action;
   const headers = { 'Content-Type': 'application/json', Authorization: 'Bearer ' + sessionStorage.getItem('stock.session') };

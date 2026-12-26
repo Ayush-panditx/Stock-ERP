@@ -51,8 +51,7 @@ export function SearchFilterBar<T extends string>({
 
   return (
     <div
-      className="grid gap-2"
-      style={{ gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}
+      className="grid grid-cols-2 gap-2"
     >
       {/* Search Input */}
       <div className="relative min-w-0">

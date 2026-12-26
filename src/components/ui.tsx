@@ -31,7 +31,7 @@ export function ToastContainer({
           t.type === 'success' ? (
             <CheckCircle2 className="size-4 shrink-0 text-[var(--erp-success)]" />
           ) : t.type === 'error' ? (
-            <AlertCircle className="size-4 shrink-0 text-[var(--erp-overdue)]" />
+            <AlertCircle className="size-4 shrink-0 text-[var(--erp-warning)]" />
           ) : (
             <Info className="size-4 shrink-0 text-[var(--erp-accent)]" />
           );
@@ -163,7 +163,7 @@ export function ConfirmDialog({
   return (
     <Modal open={open} onClose={onClose} title={title} maxWidth="max-w-md">
       <div className="flex items-start gap-3">
-        <AlertTriangle className="mt-0.5 size-5 shrink-0 text-[var(--erp-overdue)]" />
+        <AlertTriangle className="mt-0.5 size-5 shrink-0 text-[var(--erp-warning)]" />
         <p style={{ color: 'var(--erp-text-secondary)' }} className="text-sm leading-relaxed">
           {message}
         </p>
@@ -186,7 +186,7 @@ export function ConfirmDialog({
           type="button"
           onClick={onConfirm}
           disabled={loading}
-          style={{ backgroundColor: 'var(--erp-overdue)' }}
+          style={{ backgroundColor: 'var(--erp-action)' }}
           className="min-h-[44px] rounded-[10px] px-4 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50"
         >
           {loading ? 'Processing...' : confirmLabel}
@@ -216,7 +216,7 @@ export function InvoiceStatusBadge({
           color: 'var(--erp-success)',
           backgroundColor: 'var(--erp-success-soft)',
         }}
-        className="inline-flex items-center gap-1 rounded-[6px] px-2 py-0.5 text-[11px] font-medium"
+        className="inline-flex items-center gap-1 rounded-[6px] px-[7px] py-1 text-[10px] font-medium"
       >
         <span
           style={{ backgroundColor: 'var(--erp-success)' }}
@@ -235,10 +235,10 @@ export function InvoiceStatusBadge({
           color: 'var(--erp-overdue)',
           backgroundColor: 'var(--erp-overdue-soft)',
         }}
-        className="inline-flex items-center gap-1 rounded-[6px] px-2 py-0.5 text-[11px] font-medium"
+        className="inline-flex items-center gap-1 rounded-[6px] px-[7px] py-1 text-[10px] font-medium"
       >
         <span
-          style={{ backgroundColor: 'var(--erp-overdue)' }}
+          style={{ backgroundColor: 'var(--erp-action)' }}
           className="size-1.5 rounded-full"
           aria-hidden="true"
         />

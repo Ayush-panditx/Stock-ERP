@@ -1,3 +1,4 @@
+import { Hero } from '../components/Hero';
 import {
   Activity,
   ChevronRight,
@@ -8,7 +9,6 @@ import {
   UserPlus,
   Users,
 } from 'lucide-react';
-import { IdentityCard } from '../components/IdentityCard';
 import type { BusinessSettings } from '../shared/types';
 
 export type AppTabId =
@@ -58,36 +58,36 @@ export function HomePage({
       id: 'dashboard',
       title: 'Dashboard',
       description: 'Revenue & collections',
-      icon: <LayoutDashboard className="size-6" strokeWidth={1.6} />,
+      icon: <LayoutDashboard className="size-5" strokeWidth={1.6} />,
     },
     {
       id: 'builder',
       title: 'Sales',
       description: 'Billing & transactions',
-      icon: <FilePlus2 className="size-6" strokeWidth={1.6} />,
+      icon: <FilePlus2 className="size-5" strokeWidth={1.6} />,
     },
     {
       id: 'invoices',
       title: 'Invoices',
       description: 'Records & payments',
-      icon: <ReceiptText className="size-6" strokeWidth={1.6} />,
+      icon: <ReceiptText className="size-5" strokeWidth={1.6} />,
     },
     {
       id: 'customers',
       title: 'Customers',
       description: 'Accounts & ledgers',
-      icon: <Users className="size-6" strokeWidth={1.6} />,
+      icon: <Users className="size-5" strokeWidth={1.6} />,
     },
   ];
 
   return (
     <div className="erp-page-stack">
       {/* Reusable Business Identity / Greeting Card */}
-      <IdentityCard
+      <Hero type="warehouse"
         companyName={companyName}
-        title={`${greeting}, ${userName}.`}
+        title={<>{greeting}, <em>{userName}.</em></>}
         subtitle="Manage your business with clarity."
-        titleSize="greeting"
+        greeting
       />
 
       {/* Primary Action Panel — Create new sale */}
@@ -97,11 +97,11 @@ export function HomePage({
         className="erp-primary-action group flex min-h-[78px] w-full items-center justify-between gap-3 rounded-2xl border p-4 text-left transition-all duration-150 hover:opacity-95 active:scale-[0.99]"
       >
         <div className="flex min-w-0 items-center gap-3.5">
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-white/10 text-white">
-            <FilePlus2 className="size-6" strokeWidth={1.6} />
+          <div className="flex size-8 shrink-0 items-center justify-center rounded-[10px] bg-white/10 text-white">
+            <FilePlus2 className="size-5" strokeWidth={1.6} />
           </div>
           <div className="min-w-0">
-            <div className="text-[16px] leading-tight font-semibold tracking-[-0.01em]">
+            <div className="sale-title leading-tight font-semibold tracking-[-0.01em]">
               New Sale
             </div>
             <p
@@ -127,7 +127,7 @@ export function HomePage({
           Business modules
         </h2>
 
-        <div className="grid grid-cols-1 gap-3 min-[340px]:grid-cols-2">
+        <div className="modules grid grid-cols-2 gap-[9px]">
           {primaryModules.map((mod) => (
             <button
               key={mod.id}
@@ -136,15 +136,15 @@ export function HomePage({
                 if (mod.id === 'builder') onNewSale();
                 else onNavigate(mod.id);
               }}
-              className="erp-card group flex min-h-[128px] flex-col justify-between p-4 text-left transition-all duration-150 hover:bg-[var(--erp-surface-secondary)] active:scale-[0.99]"
+              className="erp-card group flex min-h-[112px] flex-col justify-between erp-card-pad text-left transition-all duration-150 hover:bg-[var(--erp-surface-secondary)] active:scale-[0.99]"
             >
               <div className="flex items-start justify-between gap-2">
                 <div
                   style={{
                     backgroundColor: 'var(--erp-icon-surface)',
-                    color: 'var(--erp-accent)',
+                    color: 'var(--erp-text-secondary)',
                   }}
-                  className="flex size-10 shrink-0 items-center justify-center rounded-[10px]"
+                  className="flex size-8 shrink-0 items-center justify-center rounded-[10px]"
                 >
                   {mod.icon}
                 </div>
@@ -155,16 +155,16 @@ export function HomePage({
                 />
               </div>
 
-              <div className="mt-4">
+              <div className="mt-3">
                 <div
                   style={{ color: 'var(--erp-text-primary)' }}
-                  className="text-[15px] leading-[1.28] font-semibold tracking-[-0.01em]"
+                  className="module-title leading-[1.28] font-semibold tracking-[-0.01em]"
                 >
                   {mod.title}
                 </div>
                 <p
                   style={{ color: 'var(--erp-text-secondary)' }}
-                  className="mt-1 text-[12px] leading-[1.35] sm:text-[13px]"
+                  className="mt-1 text-[11px] leading-[1.35]"
                 >
                   {mod.description}
                 </p>
@@ -176,28 +176,28 @@ export function HomePage({
           <button
             type="button"
             onClick={() => onNavigate('operations')}
-            className="erp-card group flex min-h-[80px] items-center justify-between gap-3 p-4 text-left transition-all duration-150 hover:bg-[var(--erp-surface-secondary)] active:scale-[0.99] min-[340px]:col-span-2"
+            className="erp-card group flex min-h-[84px] items-center justify-between gap-3 p-4 text-left transition-all duration-150 hover:bg-[var(--erp-surface-secondary)] active:scale-[0.99] col-span-2"
           >
             <div className="flex min-w-0 items-center gap-3.5">
               <div
                 style={{
                   backgroundColor: 'var(--erp-icon-surface)',
-                  color: 'var(--erp-accent)',
+                  color: 'var(--erp-text-secondary)',
                 }}
-                className="flex size-10 shrink-0 items-center justify-center rounded-[10px]"
+                className="flex size-8 shrink-0 items-center justify-center rounded-[10px]"
               >
-                <Activity className="size-6" strokeWidth={1.6} />
+                <Activity className="size-5" strokeWidth={1.6} />
               </div>
               <div className="min-w-0">
                 <div
                   style={{ color: 'var(--erp-text-primary)' }}
-                  className="text-[15px] leading-[1.28] font-semibold tracking-[-0.01em]"
+                  className="module-title leading-[1.28] font-semibold tracking-[-0.01em]"
                 >
                   Operations
                 </div>
                 <p
                   style={{ color: 'var(--erp-text-secondary)' }}
-                  className="mt-0.5 text-[12px] leading-[1.35] sm:text-[13px]"
+                  className="mt-0.5 text-[11px] leading-[1.35]"
                 >
                   Inventory, payments &amp; alerts
                 </p>
@@ -220,7 +220,7 @@ export function HomePage({
         >
           Quick actions
         </h2>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-(--erp-gap)">
           <button
             type="button"
             onClick={onAddProduct}
@@ -231,7 +231,7 @@ export function HomePage({
             }}
             className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[10px] border px-3 text-[13px] font-medium transition-all duration-150 hover:bg-[var(--erp-surface-secondary)] active:scale-[0.99] sm:text-[14px]"
           >
-            <PackagePlus className="size-[18px] shrink-0" style={{ color: 'var(--erp-accent)' }} strokeWidth={1.65} />
+            <PackagePlus className="size-[18px] shrink-0" style={{ color: 'var(--erp-text-secondary)' }} strokeWidth={1.65} />
             <span className="truncate">Add Product</span>
           </button>
 
@@ -245,7 +245,7 @@ export function HomePage({
             }}
             className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[10px] border px-3 text-[13px] font-medium transition-all duration-150 hover:bg-[var(--erp-surface-secondary)] active:scale-[0.99] sm:text-[14px]"
           >
-            <UserPlus className="size-[18px] shrink-0" style={{ color: 'var(--erp-accent)' }} strokeWidth={1.65} />
+            <UserPlus className="size-[18px] shrink-0" style={{ color: 'var(--erp-text-secondary)' }} strokeWidth={1.65} />
             <span className="truncate">Add Customer</span>
           </button>
         </div>

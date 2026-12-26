@@ -293,9 +293,9 @@ export function CustomerPaymentModal({
           <p
             role="alert"
             style={{
-              borderColor: 'var(--erp-overdue-border)',
-              backgroundColor: 'var(--erp-overdue-soft)',
-              color: 'var(--erp-overdue)',
+              borderColor: 'var(--erp-warning-border)',
+              backgroundColor: 'var(--erp-warning-soft)',
+              color: 'var(--erp-warning)',
             }}
             className="rounded-[10px] border px-3.5 py-2.5 text-[12px] font-medium"
           >

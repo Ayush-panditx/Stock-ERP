@@ -9,7 +9,7 @@ export function IdentityCard({
   titleSize = 'page',
 }: {
   companyName: string;
-  title: string;
+  title: React.ReactNode;
   subtitle?: string;
   right?: React.ReactNode;
   titleSize?: 'greeting' | 'page';
@@ -38,7 +38,7 @@ export function IdentityCard({
           style={{ color: 'var(--erp-text-primary)' }}
           className={
             titleSize === 'greeting'
-              ? 'mt-2.5 text-[25px] leading-[1.16] font-bold tracking-[-0.025em] sm:text-[27px]'
+              ? 'greeting mt-2.5 text-[25px] leading-[1.16] font-bold tracking-[-0.025em] sm:text-[27px]'
               : 'mt-2 text-[24px] leading-[1.18] font-bold tracking-[-0.02em]'
           }
         >

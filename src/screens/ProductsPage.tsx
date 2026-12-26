@@ -1,5 +1,9 @@
+import { MetricGrid } from '../components/MetricGrid';
 import React, { useMemo, useState } from 'react';
 import {
+  Boxes,
+  PackageMinus,
+  PackageX,
   Copy,
   FilePlus2,
   Minus,
@@ -75,6 +79,9 @@ function toFormState(product?: Product | null, defaultGst = 18): ProductFormStat
   };
 }
 
+const needsRestock = (p: Product) => p.stockQty !== null && p.stockQty <= p.lowStockThreshold;
+const outOfStock = (p: Product) => p.stockQty !== null && p.stockQty <= 0;
+
 export function ProductsPage({
   products,
   settings,
@@ -102,7 +109,11 @@ export function ProductsPage({
   const sym = settings.currencySymbol || '₹';
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('All');
-  const [lowStockOnly, setLowStockOnly] = useState(false);
+  const [stockFilter, setStockFilter] = useState<'all' | 'low' | 'out'>('all');
+  const stockCounts = useMemo(() => ({
+    low: products.filter(needsRestock).length,
+    out: products.filter(outOfStock).length,
+  }), [products]);
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -188,7 +199,7 @@ export function ProductsPage({
 
   React.useEffect(() => {
     if (openLowStockSignal) {
-      setLowStockOnly(true);
+      setStockFilter('low');
       setCategoryFilter('All');
       onClearLowStockSignal?.();
     }
@@ -206,12 +217,8 @@ export function ProductsPage({
     const q = search.trim().toLowerCase();
     return products.filter((p) => {
       if (categoryFilter !== 'All' && p.category !== categoryFilter) return false;
-      if (
-        lowStockOnly &&
-        !(p.stockQty !== null && p.stockQty <= p.lowStockThreshold)
-      ) {
-        return false;
-      }
+      if (stockFilter === 'low' && !needsRestock(p)) return false;
+      if (stockFilter === 'out' && !outOfStock(p)) return false;
       if (!q) return true;
       return (
         p.name.toLowerCase().includes(q) ||
@@ -220,7 +227,7 @@ export function ProductsPage({
         p.category.toLowerCase().includes(q)
       );
     });
-  }, [products, search, categoryFilter, lowStockOnly]);
+  }, [products, search, categoryFilter, stockFilter]);
 
   const previewCalc = useMemo(() => {
     return computeLineItem(
@@ -324,16 +331,13 @@ export function ProductsPage({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="erp-page-stack">
       {/* Header */}
-      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:flex-row sm:items-center">
+      <div className="flex items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">
-            Products &amp; Pricing Catalog
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+            Products
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Manage product list, unit amount per product, default GST slabs, discounts, and stock.
-          </p>
         </div>
         <button
           type="button"
@@ -345,15 +349,24 @@ export function ProductsPage({
         </button>
       </div>
 
+      <MetricGrid metrics={[
+        { label: 'All products', value: products.length, icon: Boxes,
+          selected: stockFilter === 'all', open: () => setStockFilter('all') },
+        { label: 'Stock alerts', value: stockCounts.low, icon: PackageMinus, tone: 'warning',
+          selected: stockFilter === 'low', open: () => setStockFilter('low') },
+        { label: 'Out of stock', value: stockCounts.out, icon: PackageX, tone: 'overdue',
+          selected: stockFilter === 'out', open: () => setStockFilter('out') },
+      ]} />
+
       {/* Filters */}
-      <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white erp-card-pad shadow-xs lg:flex-row lg:items-center lg:justify-between">
         <div className="relative flex-1 lg:max-w-sm">
           <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-slate-400" />
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search by product name, SKU, HSN, category..."
+            placeholder="Search products, SKU or HSN"
             className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pr-3.5 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
           />
         </div>
@@ -373,17 +386,6 @@ export function ProductsPage({
               {cat}
             </button>
           ))}
-          <button
-            type="button"
-            onClick={() => setLowStockOnly((v) => !v)}
-            className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${
-              lowStockOnly
-                ? 'border-amber-300 bg-amber-50 text-amber-800'
-                : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
-            }`}
-          >
-            Low Stock Only
-          </button>
         </div>
       </div>
 
@@ -407,13 +409,13 @@ export function ProductsPage({
       ) : (
         <>
           {/* Mobile Card Layout */}
-          <div className="space-y-3 md:hidden">
+          <div className="grid gap-3 md:grid-cols-2 xl:hidden">
             {filtered.map((p) => {
               const isLow = p.stockQty !== null && p.stockQty <= p.lowStockThreshold;
               return (
                 <div
                   key={p.id}
-                  className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs"
+                  className="rounded-2xl border border-slate-200 bg-white erp-card-pad shadow-xs"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
@@ -505,7 +507,7 @@ export function ProductsPage({
                       type="button"
                       onClick={() => setDeleteTarget(p)}
                       aria-label={`Delete ${p.name}`}
-                      className="rounded-xl border border-rose-200 bg-rose-50 p-2 text-rose-600"
+                      className="rounded-xl border border-slate-200 bg-white p-2 text-slate-700"
                     >
                       <Trash2 className="size-3.5" />
                     </button>
@@ -516,9 +518,9 @@ export function ProductsPage({
           </div>
 
           {/* Desktop Table Layout */}
-          <div className="hidden overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs md:block">
+          <div className="hidden overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs xl:block">
             <div className="overflow-x-auto">
-              <table className="w-full border-collapse text-left text-sm">
+              <table className="record-table w-full border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold tracking-wider text-slate-500 uppercase">
                   <th className="px-5 py-3.5">Product</th>
@@ -630,7 +632,7 @@ export function ProductsPage({
                             type="button"
                             onClick={() => setDeleteTarget(p)}
                             aria-label={`Delete ${p.name}`}
-                            className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600"
+                            className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-900"
                           >
                             <Trash2 className="size-4" />
                           </button>
@@ -658,7 +660,7 @@ export function ProductsPage({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <label htmlFor="prod-name" className="block text-sm font-semibold text-slate-800">
-                Product / Service Name <span className="text-rose-600">*</span>
+                Product / Service Name <span className="text-slate-600">*</span>
               </label>
               <input
                 id="prod-name"
@@ -791,7 +793,7 @@ export function ProductsPage({
             <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div>
                 <label htmlFor="prod-price" className="block text-xs font-semibold text-slate-700">
-                  Amount per Product ({sym}) <span className="text-rose-600">*</span>
+                  Amount per Product ({sym}) <span className="text-slate-600">*</span>
                 </label>
                 <input
                   id="prod-price"
@@ -966,7 +968,7 @@ export function ProductsPage({
           </div>
 
           {formError && (
-            <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700">
+            <p role="alert" className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-700">
               {formError}
             </p>
           )}
@@ -1093,7 +1095,7 @@ export function ProductsPage({
             )}
 
             {stockError && (
-              <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700">
+              <p role="alert" className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-700">
                 {stockError}
               </p>
             )}

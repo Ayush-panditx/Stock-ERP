@@ -1,4 +1,5 @@
-import { describe, expect, it, vi } from 'vitest';
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
 import type { AddressInfo } from 'node:net';
 import {
   amountToWords,
@@ -34,14 +35,14 @@ describe('GST & Discount calculation engine', () => {
       'cgst_sgst',
     );
 
-    expect(item.grossAmount).toBe(2000);
-    expect(item.discountAmount).toBe(200);
-    expect(item.taxableAmount).toBe(1800);
-    expect(item.gstAmount).toBe(324);
-    expect(item.cgstAmount).toBe(162);
-    expect(item.sgstAmount).toBe(162);
-    expect(item.igstAmount).toBe(0);
-    expect(item.lineTotal).toBe(2124);
+    assert.equal(item.grossAmount, 2000);
+    assert.equal(item.discountAmount, 200);
+    assert.equal(item.taxableAmount, 1800);
+    assert.equal(item.gstAmount, 324);
+    assert.equal(item.cgstAmount, 162);
+    assert.equal(item.sgstAmount, 162);
+    assert.equal(item.igstAmount, 0);
+    assert.equal(item.lineTotal, 2124);
   });
 
   it('computes per-product flat discount + tax-inclusive GST accurately', () => {
@@ -63,12 +64,12 @@ describe('GST & Discount calculation engine', () => {
       'igst',
     );
 
-    expect(item.discountAmount).toBe(100);
-    expect(item.lineTotal).toBe(1180);
-    expect(item.taxableAmount).toBe(1000);
-    expect(item.gstAmount).toBe(180);
-    expect(item.igstAmount).toBe(180);
-    expect(item.cgstAmount).toBe(0);
+    assert.equal(item.discountAmount, 100);
+    assert.equal(item.lineTotal, 1180);
+    assert.equal(item.taxableAmount, 1000);
+    assert.equal(item.gstAmount, 180);
+    assert.equal(item.igstAmount, 180);
+    assert.equal(item.cgstAmount, 0);
   });
 
   it('computes invoice totals with mixed GST slabs and pre-tax pro-rata bill discount', () => {
@@ -114,37 +115,37 @@ describe('GST & Discount calculation engine', () => {
     // Combined taxable = 2000; 10% extra discount = 200 -> 900 + 900 = 1800
     // GST: 18% of 900 (162) + 12% of 900 (108) = 270
     // + 50 shipping = 2120
-    expect(totals.extraDiscountAmount).toBe(200);
-    expect(totals.taxableSubtotal).toBe(1800);
-    expect(totals.totalGst).toBe(270);
-    expect(totals.grandTotal).toBe(2120);
-    expect(totals.gstSlabs).toHaveLength(2);
+    assert.equal(totals.extraDiscountAmount, 200);
+    assert.equal(totals.taxableSubtotal, 1800);
+    assert.equal(totals.totalGst, 270);
+    assert.equal(totals.grandTotal, 2120);
+    assert.equal(totals.gstSlabs.length, 2);
   });
 
   it('converts amounts to Indian Rupees words and formats dates for tax invoice printouts', () => {
-    expect(amountToWords(17523, 'INR')).toBe(
+    assert.equal(amountToWords(17523, 'INR'),
       'Indian Rupees Seventeen Thousand Five Hundred Twenty Three Only',
     );
-    expect(amountToWords(1050.5, 'INR')).toBe(
+    assert.equal(amountToWords(1050.5, 'INR'),
       'Indian Rupees One Thousand Fifty and Fifty Paise Only',
     );
-    expect(formatDisplayDate('2026-12-15')).toBe('15-12-2026');
+    assert.equal(formatDisplayDate('2026-12-15'), '15-12-2026');
   });
 
   it('distinguishes whole-count units from decimal-allowed units', () => {
-    expect(isFractionalUnit('pcs')).toBe(false);
-    expect(isFractionalUnit('box')).toBe(false);
-    expect(isFractionalUnit('pack')).toBe(false);
-    expect(isFractionalUnit('set')).toBe(false);
-    expect(isFractionalUnit('dozen')).toBe(false);
-    expect(isFractionalUnit('bottle')).toBe(false);
-    expect(isFractionalUnit('kg')).toBe(true);
-    expect(isFractionalUnit('g')).toBe(true);
-    expect(isFractionalUnit('ltr')).toBe(true);
-    expect(isFractionalUnit('mtr')).toBe(true);
-    expect(isFractionalUnit('sqft')).toBe(true);
-    expect(isFractionalUnit('hrs')).toBe(true);
-    expect(PRODUCT_UNIT_PRESETS.some((u) => u.value === 'dozen')).toBe(true);
+    assert.equal(isFractionalUnit('pcs'), false);
+    assert.equal(isFractionalUnit('box'), false);
+    assert.equal(isFractionalUnit('pack'), false);
+    assert.equal(isFractionalUnit('set'), false);
+    assert.equal(isFractionalUnit('dozen'), false);
+    assert.equal(isFractionalUnit('bottle'), false);
+    assert.equal(isFractionalUnit('kg'), true);
+    assert.equal(isFractionalUnit('g'), true);
+    assert.equal(isFractionalUnit('ltr'), true);
+    assert.equal(isFractionalUnit('mtr'), true);
+    assert.equal(isFractionalUnit('sqft'), true);
+    assert.equal(isFractionalUnit('hrs'), true);
+    assert.equal(PRODUCT_UNIT_PRESETS.some((u) => u.value === 'dozen'), true);
   });
 });
 
@@ -189,7 +190,7 @@ describe('LedgerDatabase & Express API end-to-end', () => {
           description: 'Thermal printer',
         }),
       });
-      expect(prodRes.status).toBe(201);
+      assert.equal(prodRes.status, 201);
       const product = await prodRes.json();
 
       // 2. Create customer
@@ -206,7 +207,7 @@ describe('LedgerDatabase & Express API end-to-end', () => {
           notes: '',
         }),
       });
-      expect(custRes.status).toBe(201);
+      assert.equal(custRes.status, 201);
       const customer = await custRes.json();
 
       // 3. Create invoice for 2 printers with 10% discount + 18% GST and 3000 initial payment
@@ -252,16 +253,16 @@ describe('LedgerDatabase & Express API end-to-end', () => {
           },
         }),
       });
-      expect(invRes.status).toBe(201);
+      assert.equal(invRes.status, 201);
       const inv = await invRes.json();
-      expect(inv.grandTotal).toBe(10620);
-      expect(inv.paidAmount).toBe(3000);
-      expect(inv.balanceDue).toBe(7620);
-      expect(inv.status).toBe('partial');
+      assert.equal(inv.grandTotal, 10620);
+      assert.equal(inv.paidAmount, 3000);
+      assert.equal(inv.balanceDue, 7620);
+      assert.equal(inv.status, 'partial');
 
       // Check stock decremented from 10 to 8
       const prodsAfter = await (await fetch(`${baseUrl}/api/products`)).json();
-      expect(prodsAfter[0].stockQty).toBe(8);
+      assert.equal(prodsAfter[0].stockQty, 8);
 
       // 4. Reject overpayment
       const overRes = await fetch(`${baseUrl}/api/invoices/${inv.id}/payments`, {
@@ -269,7 +270,7 @@ describe('LedgerDatabase & Express API end-to-end', () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ amount: 9000, paymentDate: '2026-12-22', method: 'Cash' }),
       });
-      expect(overRes.status).toBe(400);
+      assert.equal(overRes.status, 400);
 
       // 5. Customer pays remaining 7620
       const payRes = await fetch(`${baseUrl}/api/invoices/${inv.id}/payments`, {
@@ -282,19 +283,19 @@ describe('LedgerDatabase & Express API end-to-end', () => {
           reference: 'NEFT-77',
         }),
       });
-      expect(payRes.status).toBe(201);
+      assert.equal(payRes.status, 201);
       const paidInv = await payRes.json();
-      expect(paidInv.paidAmount).toBe(10620);
-      expect(paidInv.balanceDue).toBe(0);
-      expect(paidInv.status).toBe('paid');
+      assert.equal(paidInv.paidAmount, 10620);
+      assert.equal(paidInv.balanceDue, 0);
+      assert.equal(paidInv.status, 'paid');
 
       // 6. Delete invoice restores stock back to 10
       const delRes = await fetch(`${baseUrl}/api/invoices/${inv.id}`, {
         method: 'DELETE',
       });
-      expect(delRes.status).toBe(200);
+      assert.equal(delRes.status, 200);
       const prodsRestored = await (await fetch(`${baseUrl}/api/products`)).json();
-      expect(prodsRestored[0].stockQty).toBe(10);
+      assert.equal(prodsRestored[0].stockQty, 10);
     });
   });
 
@@ -357,15 +358,15 @@ describe('LedgerDatabase & Express API end-to-end', () => {
           method: 'Cash',
         }),
       });
-      expect(bulkRes.status).toBe(201);
+      assert.equal(bulkRes.status, 201);
 
       const inv1After = await (await fetch(`${baseUrl}/api/invoices/${inv1.id}`)).json();
       const inv2After = await (await fetch(`${baseUrl}/api/invoices/${inv2.id}`)).json();
-      expect(inv1After.status).toBe('paid');
-      expect(inv1After.balanceDue).toBe(0);
-      expect(inv2After.status).toBe('partial');
-      expect(inv2After.paidAmount).toBe(600);
-      expect(inv2After.balanceDue).toBe(900);
+      assert.equal(inv1After.status, 'paid');
+      assert.equal(inv1After.balanceDue, 0);
+      assert.equal(inv2After.status, 'partial');
+      assert.equal(inv2After.paidAmount, 600);
+      assert.equal(inv2After.balanceDue, 900);
     });
   });
 
@@ -384,11 +385,11 @@ describe('LedgerDatabase & Express API end-to-end', () => {
           invoiceTheme: 'emerald_modern',
         }),
       });
-      expect(setRes.status).toBe(200);
+      assert.equal(setRes.status, 200);
       const savedSettings = await setRes.json();
-      expect(savedSettings.logoDataUrl).toBe(sampleLogo);
-      expect(savedSettings.stateName).toBe('Delhi (07)');
-      expect(savedSettings.invoiceTheme).toBe('emerald_modern');
+      assert.equal(savedSettings.logoDataUrl, sampleLogo);
+      assert.equal(savedSettings.stateName, 'Delhi (07)');
+      assert.equal(savedSettings.invoiceTheme, 'emerald_modern');
 
       const invRes = await fetch(`${baseUrl}/api/invoices`, {
         method: 'POST',
@@ -428,17 +429,17 @@ describe('LedgerDatabase & Express API end-to-end', () => {
           ],
         }),
       });
-      expect(invRes.status).toBe(201);
+      assert.equal(invRes.status, 201);
       const inv = await invRes.json();
-      expect(inv.placeOfSupply).toBe('Punjab (03)');
-      expect(inv.reverseCharge).toBe(false);
-      expect(inv.grandTotal).toBe(3835);
+      assert.equal(inv.placeOfSupply, 'Punjab (03)');
+      assert.equal(inv.reverseCharge, false);
+      assert.equal(inv.grandTotal, 3835);
     });
   });
 
   it('runs standalone offline localStore for mobile APK with discount, GST, payments, and backup restore', async () => {
     const storeMap = new Map<string, string>();
-    vi.stubGlobal('localStorage', {
+    Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: {
       getItem: (k: string) => storeMap.get(k) ?? null,
       setItem: (k: string, v: string) => {
         storeMap.set(k, v);
@@ -446,7 +447,7 @@ describe('LedgerDatabase & Express API end-to-end', () => {
       removeItem: (k: string) => {
         storeMap.delete(k);
       },
-    });
+    }});
 
     const { localStore } = await import('../src/lib/localStore.ts');
     await localStore.clearAllData();
@@ -517,21 +518,21 @@ describe('LedgerDatabase & Express API end-to-end', () => {
       },
     });
 
-    expect(inv.grandTotal).toBe(2016);
-    expect(inv.paidAmount).toBe(500);
-    expect(inv.balanceDue).toBe(1516);
-    expect(inv.status).toBe('partial');
+    assert.equal(inv.grandTotal, 2016);
+    assert.equal(inv.paidAmount, 500);
+    assert.equal(inv.balanceDue, 1516);
+    assert.equal(inv.status, 'partial');
 
     const updated = await localStore.addInvoicePayment(inv.id, {
       amount: 1516,
       paymentDate: '2026-12-23',
       method: 'UPI',
     });
-    expect(updated.status).toBe('paid');
-    expect(updated.balanceDue).toBe(0);
+    assert.equal(updated.status, 'paid');
+    assert.equal(updated.balanceDue, 0);
 
     const prods = await localStore.listProducts();
-    expect(prods[0].stockQty).toBe(18);
+    assert.equal(prods[0].stockQty, 18);
   });
 });
 
@@ -595,27 +596,27 @@ describe('Predictive product search & stock similarity matching', () => {
 
   it('predicts inline prefix completion and reports stock status', () => {
     const res = searchProductsWithPrediction('Lap', sampleProducts);
-    expect(res.prediction?.product.id).toBe('p1');
-    expect(res.prediction?.inlineSuffix).toBe('top Stand / Aluminum Foldable');
-    expect(res.prediction?.stock.status).toBe('in_stock');
-    expect(res.matches[0].stock.label).toContain('24 pcs');
+    assert.equal(res.prediction?.product.id, 'p1');
+    assert.equal(res.prediction?.inlineSuffix, 'top Stand / Aluminum Foldable');
+    assert.equal(res.prediction?.stock.status, 'in_stock');
+    assert.ok(res.matches[0].stock.label.includes('24 pcs'));
   });
 
   it('matches multi-word partial tokens and typos against similar stock products', () => {
     const multi = searchProductsWithPrediction('wir bar', sampleProducts);
-    expect(multi.matches[0]?.product.id).toBe('p2');
-    expect(multi.matches[0]?.stock.status).toBe('low_stock');
+    assert.equal(multi.matches[0]?.product.id, 'p2');
+    assert.equal(multi.matches[0]?.stock.status, 'low_stock');
 
     const typo = searchProductsWithPrediction('thermle prntr', sampleProducts);
-    expect(typo.matches[0]?.product.id).toBe('p3');
-    expect(typo.matches[0]?.matchKind).toBe('similar');
-    expect(typo.matches[0]?.stock.status).toBe('out_of_stock');
+    assert.equal(typo.matches[0]?.product.id, 'p3');
+    assert.equal(typo.matches[0]?.matchKind, 'similar');
+    assert.equal(typo.matches[0]?.stock.status, 'out_of_stock');
   });
 
   it('returns empty matches when typed item does not match any product in stock', () => {
     const none = searchProductsWithPrediction('Organic Green Tea', sampleProducts);
-    expect(none.matches).toHaveLength(0);
-    expect(none.prediction).toBeNull();
+    assert.equal(none.matches.length, 0);
+    assert.equal(none.prediction, null);
   });
 
   it('matches customers by name, shop/business name, or digit-normalized mobile number', () => {
@@ -626,10 +627,10 @@ describe('Predictive product search & stock similarity matching', () => {
       email: 'accounts@karan.in',
       gstin: '07AABCK1234R1Z2',
     };
-    expect(matchesCustomerQuery(cust, 'ramesh')).toBe(true);
-    expect(matchesCustomerQuery(cust, 'karan ent')).toBe(true);
-    expect(matchesCustomerQuery(cust, '9811233490')).toBe(true);
-    expect(matchesCustomerQuery(cust, '33490')).toBe(true);
-    expect(matchesCustomerQuery(cust, '99999')).toBe(false);
+    assert.equal(matchesCustomerQuery(cust, 'ramesh'), true);
+    assert.equal(matchesCustomerQuery(cust, 'karan ent'), true);
+    assert.equal(matchesCustomerQuery(cust, '9811233490'), true);
+    assert.equal(matchesCustomerQuery(cust, '33490'), true);
+    assert.equal(matchesCustomerQuery(cust, '99999'), false);
   });
 });

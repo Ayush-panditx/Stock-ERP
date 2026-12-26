@@ -3,7 +3,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 const config: CapacitorConfig = {
   appId: 'com.stockerp.billing',
   appName: 'Stock ERP',
-  webDir: 'dist',
+  webDir: 'out',
   android: {
     allowMixedContent: true,
   },

@@ -1,3 +1,4 @@
+import { Hero } from '../components/Hero';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
@@ -593,7 +594,7 @@ export function InvoiceBuilderPage({
 
   return (
     <>
-      <div className={previewOpen ? 'no-print md:hidden' : 'md:hidden'}>
+      <div className={previewOpen ? 'no-print lg:hidden' : 'lg:hidden'}>
         <MobileInvoiceBuilder
           products={products}
           customers={customers}
@@ -664,8 +665,8 @@ export function InvoiceBuilderPage({
         />
       </div>
 
-      <div className={previewOpen ? 'no-print hidden space-y-6 md:block' : 'hidden space-y-6 md:block'}>
-      {/* Header Bar */}
+      <div className={previewOpen ? 'no-print hidden space-y-(--erp-section-gap) lg:block' : 'hidden space-y-(--erp-section-gap) lg:block'}>
+      <Hero type="documents" companyName={settings.businessName} title={editingInvoice ? `Edit Invoice ${editingInvoice.invoiceNumber}` : "Sales"} />
       <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:flex-row sm:items-center">
         <div className="flex items-center gap-3">
           <button
@@ -677,11 +678,7 @@ export function InvoiceBuilderPage({
             <ArrowLeft className="size-4" />
           </button>
           <div>
-            <h1 className="text-xl font-extrabold tracking-tight text-slate-900">
-              {editingInvoice
-                ? `Edit Invoice ${editingInvoice.invoiceNumber}`
-                : 'Sales'}
-            </h1>
+
             <p className="text-xs text-slate-500">
               Pick products, customize per-product discounts &amp; GST, apply bill adjustments, and record any upfront payment.
             </p>
@@ -719,7 +716,7 @@ export function InvoiceBuilderPage({
       </div>
 
       {/* Customer & Invoice Metadata */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-(--erp-gap) lg:grid-cols-12">
         {/* Customer Block */}
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -769,7 +766,7 @@ export function InvoiceBuilderPage({
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
               <label htmlFor="builder-cust-name" className="block text-xs font-semibold text-slate-700">
-                Customer Name <span className="text-rose-600">*</span>
+                Customer Name <span className="text-slate-600">*</span>
               </label>
               <input
                 id="builder-cust-name"
@@ -1206,7 +1203,7 @@ export function InvoiceBuilderPage({
                         type="button"
                         onClick={() => removeRow(row.id)}
                         aria-label={`Remove item row ${idx + 1}`}
-                        className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                        className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-900"
                       >
                         <Trash2 className="size-4" />
                       </button>
@@ -1220,7 +1217,7 @@ export function InvoiceBuilderPage({
       </div>
 
       {/* Bottom Summary, Extra Discounts, Upfront Payment & Notes */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-(--erp-gap) lg:grid-cols-12">
         <div className="space-y-5 lg:col-span-7">
           {/* Bill-level Extras */}
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
@@ -1351,7 +1348,7 @@ export function InvoiceBuilderPage({
                   <button
                     type="button"
                     onClick={() => setInitialPaidAmount(String(totals.grandTotal))}
-                    className="rounded-lg border border-emerald-300 bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-700"
+                    className="rounded-lg border border-transparent erp-primary-action px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-700"
                   >
                     Paid Full
                   </button>
@@ -1491,9 +1488,9 @@ export function InvoiceBuilderPage({
                 </div>
               )}
 
-              <div className="flex justify-between border-t border-slate-200 pt-3 text-base font-extrabold text-slate-900">
+              <div className="sale-total flex flex-wrap justify-between gap-2 text-base font-bold">
                 <dt>Grand Total</dt>
-                <dd className="font-mono text-xl tabular-nums">
+                <dd className="kpi-amount text-xl tabular-nums">
                   {formatCurrency(totals.grandTotal, sym)}
                 </dd>
               </div>
@@ -1506,7 +1503,7 @@ export function InvoiceBuilderPage({
                       -{formatCurrency(Number(initialPaidAmount) || 0, sym)}
                     </dd>
                   </div>
-                  <div className="flex justify-between text-sm font-bold text-rose-700">
+                  <div className="flex justify-between text-sm font-bold text-slate-900">
                     <dt>Remaining Balance Due</dt>
                     <dd className="font-mono">
                       {formatCurrency(
@@ -1522,7 +1519,7 @@ export function InvoiceBuilderPage({
             {error && (
               <p
                 role="alert"
-                className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700"
+                className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-700"
               >
                 {error}
               </p>
@@ -1567,7 +1564,7 @@ export function InvoiceBuilderPage({
         <form onSubmit={handleQuickCustomerSave} className="space-y-3">
           <div>
             <label htmlFor="qc-name" className="block text-xs font-semibold text-slate-700">
-              Name <span className="text-rose-600">*</span>
+              Name <span className="text-slate-600">*</span>
             </label>
             <input
               id="qc-name"
@@ -1722,7 +1719,7 @@ export function InvoiceBuilderPage({
                   onNotify?.('error', (err as Error).message || 'Failed to share PDF');
                 }
               }}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"
+              className="inline-flex items-center gap-1.5 rounded-lg erp-primary-action px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"
             >
               <Share2 className="size-3.5" />
               Share / WhatsApp

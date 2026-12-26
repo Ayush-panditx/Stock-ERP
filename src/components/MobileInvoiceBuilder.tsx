@@ -1,3 +1,4 @@
+import { Hero } from './Hero';
 import { useMemo, useState } from 'react';
 import {
   ArrowLeft,
@@ -264,7 +265,7 @@ export function MobileInvoiceBuilder({
     : customerName;
 
   return (
-    <div className="flex min-h-dvh flex-col bg-slate-100/80 md:hidden">
+    <div className="flex min-h-dvh flex-col bg-slate-100/80 lg:hidden">
       {/* Top Sticky App Bar + Hamburger Drawer */}
       <div className="sticky top-0 z-30 bg-white shadow-2xs">
         <header className="flex items-center justify-between gap-2 border-b border-slate-200 px-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3">
@@ -277,20 +278,71 @@ export function MobileInvoiceBuilder({
           >
             <ArrowLeft className="size-5" />
           </button>
-          <h1 className="truncate text-lg font-extrabold text-slate-900">
-            {editingInvoice ? `Edit ${editingInvoice.invoiceNumber}` : 'Sales'}
-          </h1>
-          <button
-            type="button"
-            onClick={onOpenPreview}
-            aria-label="Preview A4 Invoice"
-            className="rounded-lg border border-slate-200 bg-slate-50 p-1.5 text-slate-600 hover:bg-slate-100"
-          >
-            <Eye className="size-4" />
-          </button>
+          <span className="app-name">Stock ERP</span>
         </div>
+        <div className="flex items-center gap-[11px]">
+          {onToggleDarkMode && <button type="button" onClick={onToggleDarkMode} aria-label="Toggle theme">
+            {darkMode ? <Sun size={18} /> : <Moon size={18} />}
+          </button>}
+          <HamburgerMenuButton
+            open={navMenuOpen}
+            onToggle={() => setNavMenuOpen((v) => !v)}
+            className="rounded-lg border border-slate-200 p-1.5 text-slate-700 hover:bg-slate-100"
+          />
+        </div>
+        </header>
 
-        <div className="flex shrink-0 items-center gap-1.5">
+        {/* Slide-down Hamburger Menu inside Sales (Products & Settings only; main 4 tabs live in bottom glass dock) */}
+        <HamburgerMenuDrawer
+          open={navMenuOpen}
+          className="border-b border-slate-200 bg-white shadow-md"
+        >
+          <div className="p-3">
+            <nav aria-label="Secondary menu" className="grid grid-cols-2 gap-1.5 text-xs font-semibold">
+              {(
+                [
+                  ['products', 'Products & Stock', <Package key="p" className="size-3.5 shrink-0" />],
+                  ['settings', 'Settings', <Settings key="s" className="size-3.5 shrink-0" />],
+                ] as const
+              ).map(([tabId, label, icon]) => (
+                <button
+                  key={tabId}
+                  type="button"
+                  onClick={() => {
+                    setNavMenuOpen(false);
+                    onNavigate?.(tabId);
+                  }}
+                  className="hamburger-item flex items-center gap-2 rounded-xl bg-slate-50 px-3 py-2.5 text-left text-slate-700 transition-colors hover:bg-slate-100"
+                >
+                  {icon}
+                  <span className="truncate">{label}</span>
+                </button>
+              ))}
+            </nav>
+            {onToggleDarkMode && (
+              <button
+                type="button"
+                onClick={onToggleDarkMode}
+                aria-label={darkMode ? 'Switch to light theme' : 'Switch to dark theme'}
+                className="hamburger-item hamburger-item-footer mt-2 flex w-full items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100"
+              >
+                <span className="flex items-center gap-2">
+                  {darkMode ? <Sun className="size-4 text-amber-500" /> : <Moon className="size-4" />}
+                  <span>{darkMode ? 'Light Theme' : 'Dark Theme'}</span>
+                </span>
+                <span className="rounded-full bg-slate-200 px-2 py-0.5 text-[10px] font-bold uppercase">
+                  {darkMode ? 'Dark' : 'Light'}
+                </span>
+              </button>
+            )}
+          </div>
+        </HamburgerMenuDrawer>
+      </div>
+
+      {/* Scrollable Body */}
+      <div className="sales-body flex-1">
+        <Hero type="documents" companyName={settings.businessName} title={editingInvoice ? `Edit ${editingInvoice.invoiceNumber}` : 'Sales'} />
+        <div className="sale-controls flex items-center justify-between">
           {!editingInvoice ? (
             <div
               role="group"
@@ -348,65 +400,17 @@ export function MobileInvoiceBuilder({
               Options
             </button>
           )}
-          <HamburgerMenuButton
-            open={navMenuOpen}
-            onToggle={() => setNavMenuOpen((v) => !v)}
-            className="rounded-lg border border-slate-200 p-1.5 text-slate-700 hover:bg-slate-100"
-          />
+          <button
+            type="button"
+            onClick={onOpenPreview}
+            aria-label="Preview A4 Invoice"
+            className="rounded-lg border border-slate-200 bg-slate-50 p-1.5 text-slate-600 hover:bg-slate-100"
+          >
+            <Eye className="size-4" />
+          </button>
         </div>
-        </header>
-
-        {/* Slide-down Hamburger Menu inside Sales (Products & Settings only; main 4 tabs live in bottom glass dock) */}
-        <HamburgerMenuDrawer
-          open={navMenuOpen}
-          className="border-b border-slate-200 bg-white shadow-md"
-        >
-          <div className="p-3">
-            <nav aria-label="Secondary menu" className="grid grid-cols-2 gap-1.5 text-xs font-semibold">
-              {(
-                [
-                  ['products', 'Products & Stock', <Package key="p" className="size-3.5 shrink-0" />],
-                  ['settings', 'Settings', <Settings key="s" className="size-3.5 shrink-0" />],
-                ] as const
-              ).map(([tabId, label, icon]) => (
-                <button
-                  key={tabId}
-                  type="button"
-                  onClick={() => {
-                    setNavMenuOpen(false);
-                    onNavigate?.(tabId);
-                  }}
-                  className="hamburger-item flex items-center gap-2 rounded-xl bg-slate-50 px-3 py-2.5 text-left text-slate-700 transition-colors hover:bg-slate-100"
-                >
-                  {icon}
-                  <span className="truncate">{label}</span>
-                </button>
-              ))}
-            </nav>
-            {onToggleDarkMode && (
-              <button
-                type="button"
-                onClick={onToggleDarkMode}
-                aria-label={darkMode ? 'Switch to light theme' : 'Switch to dark theme'}
-                className="hamburger-item hamburger-item-footer mt-2 flex w-full items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100"
-              >
-                <span className="flex items-center gap-2">
-                  {darkMode ? <Sun className="size-4 text-amber-500" /> : <Moon className="size-4" />}
-                  <span>{darkMode ? 'Light Theme' : 'Dark Theme'}</span>
-                </span>
-                <span className="rounded-full bg-slate-200 px-2 py-0.5 text-[10px] font-bold uppercase">
-                  {darkMode ? 'Dark' : 'Light'}
-                </span>
-              </button>
-            )}
-          </div>
-        </HamburgerMenuDrawer>
-      </div>
-
-      {/* Scrollable Body */}
-      <div className="flex-1 space-y-3 px-3.5 py-3.5">
         {/* Invoice No & Date Card */}
-        <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 shadow-2xs">
+        <div className="erp-card invoice-meta flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2">
             <FileText className="size-4 shrink-0 text-blue-700" />
             <span className="shrink-0 text-xs text-slate-500">Invoice No.</span>
@@ -436,7 +440,7 @@ export function MobileInvoiceBuilder({
         </div>
 
         {/* Customer Card */}
-        <div className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white px-3.5 shadow-2xs">
+        <div className="erp-card sale-fields">
           {/* Customer Name + Contact Picker */}
           <div className="flex items-center justify-between gap-2.5 py-3">
             <User className="size-4 shrink-0 text-slate-400" />
@@ -491,7 +495,7 @@ export function MobileInvoiceBuilder({
           <div className="flex items-center justify-between gap-2 py-2.5">
             <div className="flex min-w-0 flex-1 items-center gap-2.5">
               <MapPin className="size-4 shrink-0 text-slate-400" />
-              <span className="shrink-0 text-xs text-slate-500">State of Supply:</span>
+              <div className="min-w-0 flex-1"><div className="text-[11px] text-slate-500">State of Supply</div>
               <input
                 type="text"
                 aria-label="State of Supply"
@@ -500,9 +504,9 @@ export function MobileInvoiceBuilder({
                   setPlaceOfSupply(e.target.value);
                   setCustomerState(e.target.value);
                 }}
-                placeholder="e.g. Delhi (07)"
-                className="min-w-0 flex-1 bg-transparent text-xs font-bold text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:outline-none"
-              />
+                placeholder="Delhi"
+                className="w-full bg-transparent focus:outline-none"
+              /></div>
             </div>
             <button
               type="button"
@@ -604,7 +608,7 @@ export function MobileInvoiceBuilder({
                       type="button"
                       onClick={() => removeItemById(raw.id)}
                       aria-label={`Remove ${raw.productName}`}
-                      className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                      className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-slate-700"
                     >
                       <Trash2 className="size-4" />
                     </button>
@@ -619,7 +623,7 @@ export function MobileInvoiceBuilder({
                 setEditingItem(null);
                 setItemModalMode('add');
               }}
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white py-3 text-sm font-bold text-blue-800 shadow-2xs active:bg-slate-50"
+              className="flex sale-add w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white py-3 text-sm font-bold text-blue-800 shadow-2xs active:bg-slate-50"
             >
               <Plus className="size-4" />
               Add Items
@@ -628,7 +632,7 @@ export function MobileInvoiceBuilder({
         </div>
 
         {/* Payment & Totals Card */}
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs">
+        <div className="erp-card payment-panel">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div className="flex items-center gap-2">
               <span className="text-xs font-medium text-slate-600">Payment Type:</span>
@@ -704,9 +708,9 @@ export function MobileInvoiceBuilder({
             </div>
           )}
 
-          <div className="mt-3 flex items-center justify-between text-sm">
-            <span className="font-medium text-slate-700">Total Amount:</span>
-            <span className="font-mono text-base font-extrabold tabular-nums text-slate-900">
+          <div className="sale-total mt-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+            <span className="font-medium">Total Amount:</span>
+            <span className="kpi-amount text-base font-bold tabular-nums">
               {formatCurrency(totals.grandTotal, sym)}
             </span>
           </div>
@@ -715,7 +719,7 @@ export function MobileInvoiceBuilder({
             <span className="font-medium text-slate-700">Balance Due:</span>
             <span
               className={`font-mono text-base font-extrabold tabular-nums ${
-                balanceDue > 0.009 ? 'text-rose-600' : 'text-emerald-600'
+                balanceDue > 0.009 ? 'text-slate-700' : 'text-emerald-600'
               }`}
             >
               {formatCurrency(balanceDue, sym)}
@@ -726,7 +730,7 @@ export function MobileInvoiceBuilder({
         {error && (
           <p
             role="alert"
-            className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700"
+            className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-semibold text-rose-700"
           >
             {error}
           </p>
@@ -812,7 +816,7 @@ export function MobileInvoiceBuilder({
                       onSelectCustomer(c.id);
                       setCustomerSheetOpen(false);
                     }}
-                    className={`flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left ${
+                    className={`flex w-full items-center justify-between gap-2 px-4 py-2.5 text-left ${
                       selected ? 'bg-blue-50' : 'hover:bg-slate-50'
                     }`}
                   >
@@ -827,7 +831,7 @@ export function MobileInvoiceBuilder({
                       </div>
                     </div>
                     {c.balanceDue > 0.009 && (
-                      <span className="shrink-0 font-mono text-xs font-bold text-rose-600">
+                      <span className="shrink-0 font-mono text-xs font-bold text-slate-700">
                         Due {formatCompactMoney(c.balanceDue, sym)}
                       </span>
                     )}

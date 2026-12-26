@@ -1,4 +1,5 @@
-import loginVideo from '../../login page video/erp_cinematic_mobile.mp4';
+'use client';
+
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowRight, Eye, EyeOff } from 'lucide-react';
 import { App } from '../App';
@@ -14,7 +15,7 @@ const steps = {
   reset: ['New password', 'Enter your new password twice.', 'Update password'],
 };
 type Step = keyof typeof steps;
-const field = 'mt-2 mb-5 block h-12 w-full rounded-xl border border-white/60 bg-black/15 placeholder:text-white/70 px-4 font-normal focus:ring-2 focus:ring-[#dcf2bd]';
+const field = 'mt-2 mb-5 block h-12 w-full rounded-xl border border-white/60 bg-black/15 placeholder:text-white/70 px-4 font-normal focus:ring-2 focus:ring-[var(--erp-highlight)]';
 
 function LoginVideo() {
   const video = useRef<HTMLVideoElement>(null);
@@ -31,15 +32,9 @@ function LoginVideo() {
   }, []);
 
   return (
-    <aside className="absolute inset-0 overflow-hidden bg-[var(--login-green)] text-white md:bg-[radial-gradient(ellipse_at_75%_20%,#365c4b,transparent_65%)]">
-      <video ref={video} src={loginVideo} muted loop playsInline preload="auto" aria-hidden="true"
-        className="absolute inset-0 size-full object-fill md:w-[52%] md:object-cover md:mask-r-from-75% md:mask-r-to-100% blur-[1px]" />
-      <div className="relative hidden h-full flex-col justify-center gap-6 px-8 md:flex md:w-[42%]">
-        <div className="flex items-center gap-3 text-xl font-bold">
-          <img src="/appicon-symbol.png" alt="" className="size-10 rounded-xl bg-white p-1" /> Stock ERP
-        </div>
-        <p className="text-[30px] font-semibold leading-tight tracking-tight">Stock, invoices and<br/>payments in one place.</p>
-      </div>
+    <aside className="fixed inset-0 h-dvh w-full overflow-hidden bg-black">
+      <video ref={video} src="/login/video_dark_2k_v2.mp4" poster="/login/video_dark_2k_v2-poster.webp" autoPlay muted loop playsInline preload="metadata" aria-hidden="true"
+        className="absolute inset-0 size-full object-cover object-center brightness-125 portrait:object-[5%_center]" />
     </aside>
   );
 }
@@ -134,11 +129,11 @@ export function LoginPage() {
   if (entered) return <App onLogout={logout} />;
 
   return (
-    <main className="grid min-h-dvh place-items-center bg-[var(--login-green)] text-[#19392f] md:bg-[#dae4dc] md:p-8">
-      <div className="relative grid min-h-dvh w-full max-w-[900px] items-center overflow-hidden bg-[var(--login-green)] px-4 py-[16dvh] md:min-h-[610px] md:grid-cols-[42%_58%] md:rounded-[28px] md:p-0 md:shadow-[0_24px_80px_-30px_#17392d60]">
-        <LoginVideo />
-        <form key={step} className="relative -translate-y-4 mx-auto flex w-full min-w-0 max-w-[440px] flex-col justify-center rounded-3xl border border-white/20 bg-transparent text-white backdrop-blur-[4px] px-6 py-6 md:col-start-2 md:my-8 md:w-[calc(100%-3rem)] md:px-8 md:py-9 lg:px-10" onChange={() => setError('')} onSubmit={submit}>
-          <div className="mb-4 flex items-center gap-3 text-xl font-bold md:hidden">
+    <main className="flex min-h-dvh flex-col bg-black">
+      <LoginVideo />
+      <div className="relative grid min-h-dvh w-full items-end px-4 pt-12 pb-[clamp(2rem,8dvh,6rem)] lg:grid-cols-2 lg:px-[max(2rem,calc((100vw-1200px)/2))]">
+        <form key={step} className="relative mx-auto flex w-full min-w-0 max-w-[440px] flex-col justify-center rounded-3xl border border-white/20 bg-[#08131e]/65 text-white backdrop-blur-md px-6 py-6 lg:col-start-2 lg:mr-0 md:px-8 md:py-9 lg:px-10" onChange={() => setError('')} onSubmit={submit}>
+          <div className="mb-4 flex items-center gap-3 text-xl font-bold">
             <img src="/appicon-symbol.png" alt="" className="size-10 rounded-xl" /> Stock ERP
           </div>
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{steps[step][0]}</h1>
@@ -153,7 +148,7 @@ export function LoginPage() {
           </label>}
           {step === 'choose' && (['email', 'phone'] as const).filter(option => contacts[option]).map(option => (
             <label key={option} className="mb-3 flex cursor-pointer items-center gap-3 rounded-xl border border-white/60 bg-black/15 placeholder:text-white/70 p-4 has-checked:border-white has-checked:bg-white/15">
-              <input type="radio" name="method" checked={channel === option} onChange={() => setChannel(option)} className="accent-[#205440]" />
+              <input type="radio" name="method" checked={channel === option} onChange={() => setChannel(option)} className="accent-[var(--erp-highlight)]" />
               <span className="break-all text-sm"><strong className="block">{option === 'email' ? 'Email' : 'Phone'}</strong>{contacts[option]}</span>
             </label>
           ))}
@@ -166,7 +161,7 @@ export function LoginPage() {
           </label>}
           {(login || step === 'register' || step === 'reset') && <>
           <label htmlFor="password" className="text-sm font-semibold">{step === 'reset' ? 'New password' : 'Password'}</label>
-          <div className="mt-2 flex items-center gap-3 rounded-xl border border-white/60 bg-black/15 placeholder:text-white/70 pl-4 focus-within:ring-2 focus-within:ring-[#dcf2bd]">
+          <div className="mt-2 flex items-center gap-3 rounded-xl border border-white/60 bg-black/15 placeholder:text-white/70 pl-4 focus-within:ring-2 focus-within:ring-[var(--erp-highlight)]">
             <input id="password" name="password" type={visible ? 'text' : 'password'} required minLength={login ? undefined : 8} placeholder={login ? undefined : 'At least 8 characters'} autoComplete={login ? 'current-password' : 'new-password'} className="h-12 min-w-0 flex-1 bg-transparent outline-none" />
             <button type="button" className="grid size-12 place-items-center" aria-label={visible ? 'Hide password' : 'Show password'} onClick={() => setVisible(!visible)}>
               {visible ? <EyeOff size={18}/> : <Eye size={18}/>}
@@ -178,7 +173,7 @@ export function LoginPage() {
           </label>}
           {login && <button type="button" disabled={busy} className="mt-3 self-end text-sm font-semibold hover:underline" onClick={() => go('lookup')}>Forgot password?</button>}
           {error && <p role="alert" className="mt-3 text-sm text-red-100">{error}</p>}
-          <button disabled={busy} className="mt-7 flex h-13 items-center justify-center gap-3 rounded-xl bg-[#dcf2bd] font-semibold text-[#163d32] hover:bg-[#ecf9d9] disabled:opacity-60">
+          <button disabled={busy} className="mt-7 flex h-13 items-center justify-center gap-3 rounded-xl erp-primary-action font-semibold disabled:opacity-60">
             {busy ? 'Please wait...' : steps[step][2]} <ArrowRight size={18}/>
           </button>
           {(step === 'send' || step === 'verify') && <button type="button" disabled={busy} className="mt-4 text-sm font-semibold hover:underline" onClick={() => go('choose')}>

@@ -1,3 +1,4 @@
+import { motion, useReducedMotion } from 'motion/react';
 import React, { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import {
   Activity,
@@ -33,14 +34,14 @@ import { InvoiceDetailModal } from './components/InvoiceDetailModal';
 import { MobileLiquidDock } from './components/MobileLiquidDock';
 import { PaymentModal } from './components/PaymentModal';
 import { ToastContainer, type ToastItem } from './components/ui';
-import { CustomersPage } from './pages/CustomersPage';
-import { DashboardPage } from './pages/DashboardPage';
-import { HomePage } from './pages/HomePage';
-import { InvoiceBuilderPage } from './pages/InvoiceBuilderPage';
-import { InvoicesPage } from './pages/InvoicesPage';
-import { OperationsPage } from './pages/OperationsPage';
-import { ProductsPage } from './pages/ProductsPage';
-import { SettingsPage } from './pages/SettingsPage';
+import { CustomersPage } from './screens/CustomersPage';
+import { DashboardPage } from './screens/DashboardPage';
+import { HomePage } from './screens/HomePage';
+import { InvoiceBuilderPage } from './screens/InvoiceBuilderPage';
+import { InvoicesPage } from './screens/InvoicesPage';
+import { OperationsPage } from './screens/OperationsPage';
+import { ProductsPage } from './screens/ProductsPage';
+import { SettingsPage } from './screens/SettingsPage';
 
 type TabId =
   | 'home'
@@ -129,6 +130,7 @@ export function App({ onLogout }: { onLogout: () => void }) {
   });
   const [lastLightTheme, setLastLightTheme] = useState<AppUiThemeId>('ocean_blue');
   const [lastDarkTheme, setLastDarkTheme] = useState<AppUiThemeId>('midnight_oled');
+  const reduceMotion = useReducedMotion();
   const darkMode = getAppUiTheme(uiTheme).isDark;
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
@@ -434,7 +436,7 @@ export function App({ onLogout }: { onLogout: () => void }) {
         backgroundColor: 'var(--erp-bg)',
         color: 'var(--erp-text-primary)',
       }}
-      className="min-h-dvh"
+      className="min-h-dvh workspace" data-screen={activeTab}
     >
       {/* Main Interactive Shell (hidden when printing an invoice modal) */}
       <div className={detailInvoice ? 'no-print flex min-h-dvh' : 'flex min-h-dvh'}>
@@ -489,14 +491,15 @@ export function App({ onLogout }: { onLogout: () => void }) {
                   style={
                     active
                       ? {
-                          backgroundColor: 'var(--erp-btn-primary)',
-                          color: 'var(--erp-btn-text)',
+                          backgroundColor: 'var(--erp-selected-bg)',
+                          color: 'var(--erp-accent)',
+                          boxShadow: 'inset 2px 0 var(--erp-accent)',
                         }
                       : {
                           color: 'var(--erp-text-secondary)',
                         }
                   }
-                  className={`flex min-h-[42px] w-full items-center justify-between rounded-[10px] px-3.5 text-[14px] font-medium transition-colors duration-150 ${
+                  className={`flex min-h-[44px] w-full items-center justify-between rounded-[10px] px-3.5 text-[14px] font-medium transition-colors duration-150 ${
                     active
                       ? ''
                       : 'hover:bg-[var(--erp-surface-secondary)] hover:text-[var(--erp-text-primary)]'
@@ -587,10 +590,10 @@ export function App({ onLogout }: { onLogout: () => void }) {
         {/* Right Area */}
         <div className="flex min-w-0 flex-1 flex-col">
           {/* Mobile Header & Drawer (hidden below md inside Sales so MobileInvoiceBuilder stands alone) */}
-          <div className={activeTab === 'builder' ? 'no-print hidden md:block lg:hidden' : 'no-print lg:hidden'}>
+          <div className={activeTab === 'builder' ? 'no-print hidden' : 'no-print lg:hidden'}>
             <header
               data-scrolled={isScrolled ? 'true' : 'false'}
-              className="erp-header sticky top-0 z-30 flex items-center justify-between pt-[max(0.5rem,env(safe-area-inset-top))] pb-2"
+              className="erp-header sticky top-0 z-30 flex items-center justify-between gap-2 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2"
             >
               <div className="flex min-w-0 items-center gap-2">
                 {activeTab !== 'home' && (
@@ -618,11 +621,15 @@ export function App({ onLogout }: { onLogout: () => void }) {
                 />
                 <span
                   style={{ color: 'var(--erp-text-primary)' }}
-                  className="truncate text-[16px] font-semibold tracking-tight"
+                  className="app-name truncate"
                 >
                   Stock ERP
                 </span>
               </div>
+              <button type="button" onClick={toggleDarkMode} className="ml-auto size-11 shrink-0"
+                aria-label={darkMode ? 'Switch to light theme' : 'Switch to dark theme'}>
+                {darkMode ? <Sun size={18} /> : <Moon size={18} />}
+              </button>
               <HamburgerMenuButton
                 open={mobileMenuOpen}
                 onToggle={() => setMobileMenuOpen((v) => !v)}
@@ -671,7 +678,7 @@ export function App({ onLogout }: { onLogout: () => void }) {
           <main
             className={`mx-auto w-full max-w-7xl flex-1 ${
               activeTab === 'builder'
-                ? 'px-0 py-0 md:px-6 md:py-6 md:pb-24 lg:px-8 lg:pb-6'
+                ? 'px-0 py-0 lg:p-4'
                 : activeTab === 'home'
                   ? 'erp-main-pad !pb-[max(1.5rem,env(safe-area-inset-bottom))]'
                   : activeTab === 'settings' ? 'erp-main-pad flex flex-col' : 'erp-main-pad'
@@ -699,7 +706,7 @@ export function App({ onLogout }: { onLogout: () => void }) {
             ) : loadError ? (
               <div className="erp-card p-8 text-center">
                 <p
-                  style={{ color: 'var(--erp-overdue)' }}
+                  style={{ color: 'var(--erp-warning)' }}
                   className="text-[16px] font-semibold"
                 >
                   Unable to connect to Stock ERP API
@@ -723,7 +730,13 @@ export function App({ onLogout }: { onLogout: () => void }) {
                 </button>
               </div>
             ) : (
-              <div key={activeTab} className={activeTab === 'settings' ? 'animate-tab-enter flex flex-1 flex-col' : 'animate-tab-enter'}>
+              <motion.div
+                key={activeTab}
+                initial={reduceMotion ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.2, ease: 'easeOut' }}
+                className={activeTab === 'settings' ? 'flex flex-1 flex-col' : undefined}
+              >
                 {activeTab === 'home' && (
                   <HomePage
                     settings={settings}
@@ -743,6 +756,7 @@ export function App({ onLogout }: { onLogout: () => void }) {
 
                 {activeTab === 'dashboard' && (
                   <DashboardPage
+                    invoices={invoices}
                     summary={summary}
                     settings={settings}
                     onNavigate={navigateTo}
@@ -903,7 +917,7 @@ export function App({ onLogout }: { onLogout: () => void }) {
                     onLogout={onLogout}
                   />
                 )}
-              </div>
+              </motion.div>
             )}
           </main>
         </div>

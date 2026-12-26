@@ -8,8 +8,9 @@ interface SettingsPageProps {
 
 export function SettingsPage({ darkMode, onToggleTheme, onLogout }: SettingsPageProps) {
   return (
-    <>
-      <section className="erp-card mx-auto mb-6 w-full max-w-md p-5">
+    <div className="erp-page-stack mx-auto w-full max-w-md">
+      <h1 className="text-2xl font-bold tracking-tight">Settings</h1>
+      <section className="erp-card erp-card-pad">
         <fieldset>
           <legend className="mb-4 text-lg font-semibold">Appearance</legend>
           <div className="grid grid-cols-2 gap-3">
@@ -29,11 +30,11 @@ export function SettingsPage({ darkMode, onToggleTheme, onLogout }: SettingsPage
       <button
         type="button"
         onClick={onLogout}
-        className="mx-auto mt-auto flex min-h-12 w-full max-w-md items-center justify-center gap-2 rounded-xl border border-current text-sm font-semibold text-[var(--erp-overdue)] transition-colors hover:bg-[var(--erp-overdue-soft)]"
+        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-current text-sm font-semibold text-[var(--erp-text-secondary)] transition-colors hover:bg-[var(--erp-surface-secondary)]"
       >
         <LogOut size={18} aria-hidden="true" />
         Log out
       </button>
-    </>
+    </div>
   );
 }

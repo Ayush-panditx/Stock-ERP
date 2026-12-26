@@ -119,9 +119,9 @@ export function MobileLiquidDock({
               data-dock-tab={item.id}
               onClick={() => onSelectTab(item.id)}
               style={{
-                color: isActive ? 'var(--erp-text-primary)' : 'var(--erp-text-secondary)',
+                color: isActive ? 'var(--erp-accent)' : 'var(--erp-text-secondary)',
               }}
-              className="relative flex min-h-[64px] min-w-0 flex-col items-center justify-center gap-1 px-0.5 py-2 text-[9px] leading-none transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--erp-accent)] min-[360px]:text-[9.5px] min-[400px]:text-[10.5px]"
+              className="relative flex min-h-[64px] min-w-0 flex-col items-center justify-center gap-1 px-0.5 py-2 text-[11px] leading-none transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--erp-accent)]"
             >
               <span className="relative inline-flex items-center justify-center">
                 {item.icon}
@@ -129,7 +129,7 @@ export function MobileLiquidDock({
                   <span
                     style={{
                       backgroundColor: 'var(--erp-accent)',
-                      color: '#ffffff',
+                      color: 'var(--erp-btn-text)',
                     }}
                     className="absolute -top-1.5 -right-2.5 flex min-w-[15px] items-center justify-center rounded-full px-1 text-[9px] leading-[15px] font-semibold tabular-nums"
                   >

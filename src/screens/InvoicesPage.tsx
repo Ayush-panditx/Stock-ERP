@@ -1,5 +1,10 @@
+import { Hero } from '../components/Hero';
+import { MetricGrid } from '../components/MetricGrid';
 import { useEffect, useMemo, useState } from 'react';
 import {
+  Files,
+  CircleCheck,
+  ClockAlert,
   Download,
   Eye,
   FilePlus2,
@@ -94,14 +99,10 @@ export function InvoicesPage({
 
   return (
     <div className="erp-page-stack">
+      <Hero type="documents" companyName={settings.businessName} title="Invoices" />
       {/* Compact Header — PDF Theme lives in Settings & Invoice Preview */}
       <div className="flex items-center justify-between gap-3">
-        <h1
-          style={{ color: 'var(--erp-text-primary)' }}
-          className="text-[24px] leading-tight font-bold tracking-[-0.02em]"
-        >
-          Invoices
-        </h1>
+        <span className="record-count">{invoices.length} {invoices.length === 1 ? 'invoice' : 'invoices'}</span>
         <button
           type="button"
           onClick={onNewInvoice}
@@ -111,6 +112,13 @@ export function InvoicesPage({
           New Sale
         </button>
       </div>
+
+      <MetricGrid metrics={[
+        { label: 'All invoices', value: counts.all, icon: Files, selected: tab === 'all', open: () => setTab('all') },
+        { label: 'Paid', value: counts.paid, icon: CircleCheck, selected: tab === 'paid', open: () => setTab('paid') },
+        { label: 'Overdue', value: counts.overdue, icon: ClockAlert, tone: 'overdue',
+          selected: tab === 'overdue', open: () => setTab('overdue') },
+      ]} />
 
       {/* Search & Filter Bar */}
       <SearchFilterBar<FilterTab>
@@ -149,7 +157,7 @@ export function InvoicesPage({
       ) : (
         <>
           {/* Mobile Card Layout */}
-          <div className="space-y-3 md:hidden">
+          <div className="grid gap-2.5 md:grid-cols-2 xl:hidden">
             {filtered.map((inv) => {
               const pct =
                 inv.grandTotal > 0
@@ -158,7 +166,7 @@ export function InvoicesPage({
               return (
                 <div
                   key={inv.id}
-                  className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs"
+                  className="erp-card record-card"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
@@ -166,7 +174,7 @@ export function InvoicesPage({
                         <button
                           type="button"
                           onClick={() => onViewInvoice(inv)}
-                          className="font-mono text-sm font-bold text-blue-600"
+                          className="record-title text-slate-900"
                         >
                           {inv.invoiceNumber}
                         </button>
@@ -184,15 +192,15 @@ export function InvoicesPage({
                           {inv.customerCompany}
                         </div>
                       )}
-                      <div className="mt-1 font-mono text-[11px] text-slate-400">
+                      <div className="record-date mt-1 text-slate-400">
                         {inv.issueDate} · Due {inv.dueDate}
                       </div>
                     </div>
 
-                    <div className="shrink-0 text-right">
+                    <div className="min-w-0 text-right">
                       <div
                         style={{ color: 'var(--erp-text-primary)' }}
-                        className="text-[15px] font-semibold tabular-nums"
+                        className="record-amount tabular-nums"
                       >
                         {formatCurrency(inv.grandTotal, sym)}
                       </div>
@@ -237,7 +245,7 @@ export function InvoicesPage({
 
                   <div
                     style={{ borderColor: 'var(--erp-divider)' }}
-                    className="mt-3 flex items-center gap-2 border-t pt-3"
+                    className="record-actions mt-3 flex items-center gap-2 border-t pt-[11px]"
                   >
                     {inv.balanceDue > 0.009 ? (
                       <button
@@ -306,9 +314,9 @@ export function InvoicesPage({
           </div>
 
           {/* Desktop Table Layout */}
-          <div className="hidden overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs md:block">
+          <div className="hidden overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs xl:block">
             <div className="overflow-x-auto">
-              <table className="w-full border-collapse text-left text-sm">
+              <table className="record-table w-full border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold tracking-wider text-slate-500 uppercase">
                   <th className="px-5 py-3.5">Invoice #</th>
@@ -375,7 +383,7 @@ export function InvoicesPage({
                       <td className="px-4 py-3.5 text-right font-mono font-bold tabular-nums">
                         <span
                           className={
-                            inv.balanceDue > 0.009 ? 'text-rose-700' : 'text-slate-400'
+                            inv.balanceDue > 0.009 && inv.dueDate < today ? 'text-rose-700' : 'text-slate-700'
                           }
                         >
                           {formatCurrency(inv.balanceDue, sym)}
@@ -440,7 +448,7 @@ export function InvoicesPage({
                             type="button"
                             onClick={() => setDeleteTarget(inv)}
                             aria-label={`Delete ${inv.invoiceNumber}`}
-                            className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-900"
                           >
                             <Trash2 className="size-4" />
                           </button>
